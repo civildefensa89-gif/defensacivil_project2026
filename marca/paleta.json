@@ -1,0 +1,31 @@
+{
+  "estado": "definitiva (colores medidos del logo de Defensa Civil - Municipio Tinogasta)",
+  "logo": {
+    "acento": "#F29D0F",
+    "azulLogo": "#0E7FBB",
+    "azulClaro": "#84C0DA",
+    "arena": "#F8CE86",
+    "rojoLogo": "#EC3237",
+    "grisCarbon": "#28282A"
+  },
+  "interfaz": {
+    "primario": "#0A6597",
+    "secundario": "#28282A",
+    "fondo": "#F8FAFC",
+    "superficie": "#FFFFFF",
+    "azulSuave": "#EAF4FA",
+    "texto": "#28282A",
+    "textoSuave": "#54565B"
+  },
+  "estados": {
+    "error": "#C8242B",
+    "exito": "#15803D",
+    "advertencia": "#B45309",
+    "neutro": "#6B7280",
+    "info": "#0A6597"
+  },
+  "tipografias": {
+    "titulos": "Montserrat",
+    "texto": "Roboto"
+  }
+}

@@ -1,0 +1,32 @@
+import express from 'express';
+import helmet from 'helmet';
+import cors from 'cors';
+import saludRouter from './routes/salud.routes.js';
+import { manejarErrores } from './middlewares/manejarErrores.js';
+import { cargarConfiguracion } from './config/env.js';
+
+export function crearApp() {
+  const app = express();
+  const config = cargarConfiguracion();
+
+  app.use(helmet());
+  app.use(cors({ origin: config.urlWebPermitida }));
+  app.use(express.json());
+
+  app.use('/api', saludRouter);
+
+  // 404: ninguna ruta coincidió.
+  app.use((req, res) => {
+    res.status(404).json({
+      ok: false,
+      error: { codigo: 'NO_ENCONTRADO', mensaje: 'Ruta no encontrada.' },
+    });
+  });
+
+  // Manejo de errores: siempre la última capa.
+  app.use(manejarErrores);
+
+  return app;
+}
+
+export default crearApp;
