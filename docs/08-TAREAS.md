@@ -20,8 +20,8 @@
 - [x] Inicializar Express, Prisma y la conexión a la base.
 - [x] Crear el esquema de `05-DATOS.md` y la primera migración.
 - [x] Cargar datos iniciales (usuario `ADMIN` y tipos de evento).
-- [ ] RF01: login con JWT y bcrypt.
-- [ ] RF03: middleware de permisos por rol.
+- [x] RF01: login con JWT y bcrypt.
+- [x] RF03: middleware de permisos por rol.
 - [ ] RF02: gestión de usuarios.
 - [ ] RF05, RF06 y RF10: crear y listar actas con número correlativo.
 - [ ] RF07: personas asistidas con cifrado de campos.

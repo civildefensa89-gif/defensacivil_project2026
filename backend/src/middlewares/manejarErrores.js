@@ -4,13 +4,30 @@
 export function manejarErrores(err, req, res, _next) {
   const status = Number(err?.status ?? err?.statusCode ?? 500) || 500;
   const codigo = err?.codigo ?? codigoPorStatus(status);
-  const mensaje =
-    status >= 500 ? 'Error interno del servidor.' : err?.mensaje ?? err?.message ?? 'Ocurrió un error.';
+  // Solo mensajes seguros que pusimos nosotros (err.mensaje); nunca `err.message` técnico (10-SEGURIDAD.md).
+  const mensaje = status >= 500 ? 'Error interno del servidor.' : (err?.mensaje ?? mensajePorStatus(status));
 
   // Registro del lado del servidor. Sin datos personales ni cuerpos de petición.
   console.error(`[error] ${req.method} ${req.originalUrl}`, err instanceof Error ? err.stack : err);
 
   res.status(status).json({ ok: false, error: { codigo, mensaje } });
+}
+
+function mensajePorStatus(status) {
+  switch (status) {
+    case 400:
+      return 'Datos inválidos.';
+    case 401:
+      return 'Falta la sesión o el token.';
+    case 403:
+      return 'No tenés permiso para esta acción.';
+    case 404:
+      return 'No encontrado.';
+    case 429:
+      return 'Demasiadas solicitudes.';
+    default:
+      return 'Ocurrió un error.';
+  }
 }
 
 function codigoPorStatus(status) {
