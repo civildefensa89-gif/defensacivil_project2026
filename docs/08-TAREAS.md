@@ -17,9 +17,9 @@
 **Entregable:** reemplazo funcional del libro de actas.
 
 ### Backend
-- [ ] Inicializar Express, Prisma y la conexión a la base.
-- [ ] Crear el esquema de `05-DATOS.md` y la primera migración.
-- [ ] Cargar datos iniciales (usuario `ADMIN` y tipos de evento).
+- [x] Inicializar Express, Prisma y la conexión a la base.
+- [x] Crear el esquema de `05-DATOS.md` y la primera migración.
+- [x] Cargar datos iniciales (usuario `ADMIN` y tipos de evento).
 - [ ] RF01: login con JWT y bcrypt.
 - [ ] RF03: middleware de permisos por rol.
 - [ ] RF02: gestión de usuarios.

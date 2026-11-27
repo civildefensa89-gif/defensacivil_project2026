@@ -1,0 +1,210 @@
+// SIG-DC · Esquema Prisma (PostgreSQL)
+// Fuente: docs/05-DATOS.md. Nombres snake_case + español. UUID. Fechas UTC.
+// Campos cifrados (AES-256-GCM en aplicación, docs/10-SEGURIDAD.md): *_enc.
+// NO se inventan campos. Enums y tablas con los mismos nombres que 05-DATOS.md.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ---------------------------------------------------------------------------
+// Enumeraciones (docs/05-DATOS.md §1)
+// ---------------------------------------------------------------------------
+
+enum rol {
+  ADMIN
+  DESPACHO
+  OPERADOR
+}
+
+enum estado_intervencion {
+  ABIERTA
+  CERRADA
+  ANULADA
+}
+
+enum estado_solicitud {
+  RECIBIDA
+  EN_VERIFICACION
+  CONFIRMADA
+  DESCARTADA
+  ATENDIDA
+}
+
+enum tipo_emergencia {
+  ACCIDENTE_VIAL
+  INCENDIO
+  CLIMATICO
+  ARBOL_CAIDO
+  RESCATE_PERSONA
+  VECTORES
+  OTRO
+}
+
+enum canal_origen {
+  APP
+  WEB
+  LLAMADA
+  RADIO
+}
+
+enum prioridad {
+  BAJA
+  MEDIA
+  ALTA
+}
+
+enum tipo_bloqueo {
+  DISPOSITIVO
+  TELEFONO
+}
+
+// ---------------------------------------------------------------------------
+// Tablas (docs/05-DATOS.md §2)
+// ---------------------------------------------------------------------------
+
+model usuarios {
+  id             String    @id @default(uuid()) @db.Uuid
+  nombre         String
+  apellido       String
+  dni            String    @unique
+  usuario        String    @unique
+  clave_hash     String
+  rol            rol
+  activo         Boolean   @default(true)
+  creado_en      DateTime  @default(now())
+  ultimo_acceso  DateTime?
+
+  intervenciones          intervenciones[]          @relation("usuario_registra")
+  intervencion_personal   intervencion_personal[]
+  solicitudes_verificadas solicitudes_ciudadanas[]  @relation("solicitud_verificador")
+  bloqueos                bloqueos[]
+  auditoria               auditoria[]
+}
+
+model tipos_evento {
+  id    String  @id @default(uuid()) @db.Uuid
+  nombre String @unique
+  activo Boolean @default(true)
+
+  intervenciones intervenciones[]
+}
+
+model intervenciones {
+  id                   String                @id @default(uuid()) @db.Uuid
+  numero_acta          String                @unique
+  fecha_hora           DateTime
+  tipo_evento_id       String                @db.Uuid
+  descripcion          String
+  localidad            String
+  direccion_referencia String?
+  latitud              Decimal?
+  longitud             Decimal?
+  estado               estado_intervencion   @default(ABIERTA)
+  motivo_anulacion     String?
+  solicitud_id         String?               @unique @db.Uuid
+  registrado_por       String                @db.Uuid
+  // canal_registro: texto; valores permitidos WEB | MOVIL (docs/05-DATOS.md)
+  canal_registro       String
+  creado_en            DateTime              @default(now())
+  actualizado_en       DateTime              @updatedAt
+
+  tipo_evento    tipos_evento            @relation(fields: [tipo_evento_id], references: [id])
+  usuario        usuarios                @relation("usuario_registra", fields: [registrado_por], references: [id])
+  solicitud      solicitudes_ciudadanas? @relation(fields: [solicitud_id], references: [id])
+  personal       intervencion_personal[]
+  personas_asistidas personas_asistidas[]
+}
+
+model intervencion_personal {
+  intervencion_id String  @db.Uuid
+  usuario_id      String  @db.Uuid
+  funcion         String?
+
+  intervencion intervenciones @relation(fields: [intervencion_id], references: [id])
+  usuario      usuarios      @relation(fields: [usuario_id], references: [id])
+
+  @@id([intervencion_id, usuario_id])
+}
+
+model personas_asistidas {
+  id                String  @id @default(uuid()) @db.Uuid
+  intervencion_id   String  @db.Uuid
+  nombre_enc        String
+  dni_enc           String?
+  edad              Int?
+  estado_salud_enc  String?
+  observaciones_enc String?
+  derivado_a        String?
+
+  intervencion intervenciones @relation(fields: [intervencion_id], references: [id])
+}
+
+model solicitudes_ciudadanas {
+  id                     String           @id @default(uuid()) @db.Uuid
+  codigo_seguimiento     String           @unique
+  nombre_enc             String
+  telefono_enc           String
+  telefono_hash          String
+  dispositivo_hash       String?
+  tipo_emergencia        tipo_emergencia
+  descripcion            String
+  localidad              String?
+  direccion              String?
+  latitud                Decimal?
+  longitud               Decimal?
+  hay_personas_en_riesgo Boolean          @default(false)
+  prioridad              prioridad        @default(MEDIA)
+  estado                 estado_solicitud @default(RECIBIDA)
+  motivo_descarte        String?
+  canal_origen           canal_origen
+  verificado_por         String?          @db.Uuid
+  verificado_en          DateTime?
+  creado_en              DateTime         @default(now())
+
+  usuario_verificador usuarios?        @relation("solicitud_verificador", fields: [verificado_por], references: [id])
+  intervencion        intervenciones[]
+
+  @@index([telefono_hash])
+  @@index([dispositivo_hash])
+}
+
+model bloqueos {
+  id            String       @id @default(uuid()) @db.Uuid
+  tipo          tipo_bloqueo
+  valor_hash    String
+  motivo        String
+  vigente_hasta DateTime?
+  creado_por    String       @db.Uuid
+  creado_en     DateTime     @default(now())
+
+  usuario usuarios @relation(fields: [creado_por], references: [id])
+
+  @@index([valor_hash])
+}
+
+model auditoria {
+  id          String   @id @default(uuid()) @db.Uuid
+  fecha       DateTime @default(now())
+  usuario_id  String?  @db.Uuid
+  accion      String
+  entidad     String
+  entidad_id  String   @db.Uuid
+  // detalle JSON, SIN datos sensibles descifrados (docs/05-DATOS.md, docs/10-SEGURIDAD.md)
+  detalle     Json?
+
+  usuario usuarios? @relation(fields: [usuario_id], references: [id])
+}
+
+model backups_log {
+  id        String   @id @default(uuid()) @db.Uuid
+  fecha     DateTime @default(now())
+  tipo      String // DIARIO | SEMANAL
+  resultado String // OK | ERROR
+  detalle   String?
+}
