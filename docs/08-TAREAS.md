@@ -22,7 +22,7 @@
 - [x] Cargar datos iniciales (usuario `ADMIN` y tipos de evento).
 - [x] RF01: login con JWT y bcrypt.
 - [x] RF03: middleware de permisos por rol.
-- [ ] RF02: gestión de usuarios.
+- [x] RF02: gestión de usuarios.
 - [ ] RF05, RF06 y RF10: crear y listar actas con número correlativo.
 - [ ] RF07: personas asistidas con cifrado de campos.
 - [ ] RF08 y RF09: editar, cerrar y anular actas; tipos de evento.

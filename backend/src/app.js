@@ -4,6 +4,7 @@ import helmet from 'helmet';
 import cors from 'cors';
 import saludRouter from './routes/salud.routes.js';
 import authRouter from './routes/auth.routes.js';
+import usuariosRouter from './routes/usuarios.routes.js';
 import { manejarErrores } from './middlewares/manejarErrores.js';
 import { cargarConfiguracion } from './config/env.js';
 
@@ -17,6 +18,7 @@ export function crearApp() {
 
   app.use('/api', saludRouter);
   app.use('/api/auth', authRouter);
+  app.use('/api/usuarios', usuariosRouter);
 
   // 404: ninguna ruta coincidió.
   app.use((req, res) => {
