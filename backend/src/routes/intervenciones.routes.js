@@ -1,0 +1,17 @@
+import { Router } from 'express';
+import { listar, verUno, crear, actualizar, cerrar, anular } from '../controllers/intervenciones.controller.js';
+import { autenticar } from '../middlewares/autenticar.js';
+import { requerirRol } from '../middlewares/requerirRol.js';
+
+const router = Router();
+
+router.use(autenticar);
+
+router.get('/', listar); // RF10 listado paginado por fecha; OPERADOR solo propias
+router.post('/', requerirRol('ADMIN', 'DESPACHO', 'OPERADOR'), crear); // RF05
+router.get('/:id', verUno); // OPERADOR solo propias
+router.patch('/:id', actualizar); // RF08 editar acta abierta; OPERADOR solo propias
+router.post('/:id/cerrar', requerirRol('ADMIN', 'DESPACHO'), cerrar); // RF08 cerrar DESPACHO/ADMIN
+router.post('/:id/anular', requerirRol('ADMIN', 'DESPACHO'), anular); // RF08 anular con motivo DESPACHO/ADMIN; no borra
+
+export default router;

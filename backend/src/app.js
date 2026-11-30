@@ -5,6 +5,8 @@ import cors from 'cors';
 import saludRouter from './routes/salud.routes.js';
 import authRouter from './routes/auth.routes.js';
 import usuariosRouter from './routes/usuarios.routes.js';
+import tiposEventoRouter from './routes/tiposEvento.routes.js';
+import intervencionesRouter from './routes/intervenciones.routes.js';
 import { manejarErrores } from './middlewares/manejarErrores.js';
 import { cargarConfiguracion } from './config/env.js';
 
@@ -19,6 +21,8 @@ export function crearApp() {
   app.use('/api', saludRouter);
   app.use('/api/auth', authRouter);
   app.use('/api/usuarios', usuariosRouter);
+  app.use('/api/tipos-evento', tiposEventoRouter); // kebab-case plural
+  app.use('/api/intervenciones', intervencionesRouter);
 
   // 404: ninguna ruta coincidió.
   app.use((req, res) => {
