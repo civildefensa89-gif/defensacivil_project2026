@@ -27,7 +27,7 @@
 - [x] RF07: personas asistidas con cifrado de campos.
 - [ ] RF08 y RF09: editar, cerrar y anular actas; tipos de evento.
 - [ ] RF04: auditoría de acciones.
-- [ ] Pruebas de login, permisos y creación de actas.
+- [x] Pruebas de login, permisos y creación de actas.
 
 ### Web
 - [ ] Proyecto Vite con Tailwind y tokens de la identidad.
