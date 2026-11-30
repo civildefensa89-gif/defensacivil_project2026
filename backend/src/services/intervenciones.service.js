@@ -1,6 +1,7 @@
 import { prisma } from '../config/prisma.js';
 import { AppError } from '../utils/AppError.js';
 import { registrarAuditoria } from '../utils/auditoria.js';
+import { listarPersonasAsistidasDetalle } from './personasAsistidas.service.js';
 
 // Actas (RF05-RF10, docs/05-DATOS.md `intervenciones`, `intervencion_personal`).
 // Número `AAAA-NNNN` correlativo por año, generado en transacción para evitar duplicados (RF06).
@@ -128,7 +129,10 @@ export async function obtenerIntervencion(id, usuario) {
   });
   if (!acta) throw new AppError(404, 'NO_ENCONTRADO', 'Acta no encontrada.');
   if (!puedeVer(usuario, acta)) throw new AppError(403, 'SIN_PERMISO', 'No tenés permiso para ver esta acta.'); // OPERADOR solo propias
-  return acta;
+
+  // Personas asistidas descifradas SOLO en el detalle del acta y para roles autorizados; nunca en listados (RF07, docs/10-SEGURIDAD).
+  const personas_asistidas = await listarPersonasAsistidasDetalle(id, usuario);
+  return { ...acta, personas_asistidas };
 }
 
 export async function actualizarIntervencion(id, datos, usuario) {

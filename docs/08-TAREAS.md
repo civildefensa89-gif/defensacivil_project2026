@@ -24,7 +24,7 @@
 - [x] RF03: middleware de permisos por rol.
 - [x] RF02: gestión de usuarios.
 - [x] RF05, RF06 y RF10: crear y listar actas con número correlativo.
-- [ ] RF07: personas asistidas con cifrado de campos.
+- [x] RF07: personas asistidas con cifrado de campos.
 - [ ] RF08 y RF09: editar, cerrar y anular actas; tipos de evento.
 - [ ] RF04: auditoría de acciones.
 - [ ] Pruebas de login, permisos y creación de actas.
