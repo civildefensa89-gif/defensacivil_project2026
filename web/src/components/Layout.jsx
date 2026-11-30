@@ -1,0 +1,16 @@
+import { Outlet } from 'react-router-dom';
+import { BarraLateral } from './BarraLateral.jsx';
+
+// Layout con barra lateral.
+export function Layout() {
+  return (
+    <div className="flex min-h-screen bg-fondo">
+      <BarraLateral />
+      <main className="flex-1 p-6">
+        <Outlet />
+      </main>
+    </div>
+  );
+}
+
+export default Layout;

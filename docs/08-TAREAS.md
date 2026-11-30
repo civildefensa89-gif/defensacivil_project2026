@@ -30,8 +30,8 @@
 - [x] Pruebas de login, permisos y creación de actas.
 
 ### Web
-- [ ] Proyecto Vite con Tailwind y tokens de la identidad.
-- [ ] Pantalla de login y rutas protegidas por rol.
+- [x] Proyecto Vite con Tailwind y tokens de la identidad.
+- [x] Pantalla de login y rutas protegidas por rol.
 - [ ] Listado de actas, formulario de nueva acta y detalle.
 - [ ] Administración de usuarios.
 
