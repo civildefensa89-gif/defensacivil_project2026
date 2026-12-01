@@ -114,6 +114,13 @@ model intervenciones {
   creado_en            DateTime              @default(now())
   actualizado_en       DateTime              @updatedAt
 
+  // índices buscador histórico (RF23, PROMPTS-IA Prompt 14)
+  @@index([fecha_hora])
+  @@index([tipo_evento_id])
+  @@index([localidad])
+  @@index([estado])
+  @@index([registrado_por])
+
   tipo_evento    tipos_evento            @relation(fields: [tipo_evento_id], references: [id])
   usuario        usuarios                @relation("usuario_registra", fields: [registrado_por], references: [id])
   solicitud      solicitudes_ciudadanas? @relation(fields: [solicitud_id], references: [id])

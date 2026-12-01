@@ -107,15 +107,32 @@ export async function crearIntervencion(datos, usuario) {
   }, { isolationLevel: 'Serializable' });
 }
 
-export async function listarIntervenciones({ page, limit }, usuario) {
+export async function listarIntervenciones(query, usuario) {
+  const { page, limit, fecha_desde, fecha_hasta, tipo_evento_id, localidad, estado, operador, orden = 'desc' } = query;
   const where = {};
-  if (usuario.rol === 'OPERADOR') where.registrado_por = usuario.id; // OPERADOR solo propias
-  const skip = (page - 1) * limit;
 
+  // OPERADOR solo busca dentro de sus propias actas; ignora filtro `operador`. ADMIN/DESPACHO pueden filtrar.
+  if (usuario.rol === 'OPERADOR') {
+    where.registrado_por = usuario.id;
+  } else if (operador) {
+    where.registrado_por = operador;
+  }
+
+  // Buscador histórico (RF23): rango de fechas, tipo, localidad, estado.
+  if (fecha_desde || fecha_hasta) {
+    where.fecha_hora = {};
+    if (fecha_desde) where.fecha_hora.gte = fecha_desde;
+    if (fecha_hasta) where.fecha_hora.lte = fecha_hasta;
+  }
+  if (tipo_evento_id) where.tipo_evento_id = tipo_evento_id;
+  if (localidad) where.localidad = { contains: localidad, mode: 'insensitive' }; // sin datos sensibles
+  if (estado) where.estado = estado;
+
+  const skip = (page - 1) * limit;
   const [total, datos] = await prisma.$transaction([
     prisma.intervenciones.count({ where }),
     prisma.intervenciones.findMany({
-      where, skip, take: limit, orderBy: { fecha_hora: 'desc' }, select: SELECT_ACTA,
+      where, skip, take: limit, orderBy: { fecha_hora: orden }, select: SELECT_ACTA,
       // sin personas asistidas; sin sensibles
     }),
   ]);

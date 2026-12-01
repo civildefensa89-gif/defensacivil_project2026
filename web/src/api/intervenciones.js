@@ -1,8 +1,8 @@
 import { api } from './axios.js';
 
 // Actas. (docs/04-ARQUITECTURA endpoints.) Nunca `clave_hash`; personas asistidas solo roles autorizados + detalle.
-export async function listarIntervenciones({ page = 1, limit = 20 } = {}) {
-  const { data } = await api.get('/api/intervenciones', { params: { page, limit } });
+export async function listarIntervenciones(params = {}) {
+  const { data } = await api.get('/api/intervenciones', { params }); // page/limit + filtros RF23
   return data.datos; // { datos, paginacion }
 }
 export async function obtenerIntervencion(id) {

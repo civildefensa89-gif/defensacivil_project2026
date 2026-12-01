@@ -58,7 +58,7 @@
 
 **Entregable:** búsqueda, reportes, respaldos y mejoras móviles.
 
-- [ ] RF23: buscador histórico con filtros.
+- [x] RF23: buscador histórico con filtros.
 - [ ] RF24: planilla diario de guardia en PDF.
 - [ ] RF25: informe estadístico en PDF y Excel.
 - [ ] RF26: ficha de siniestro en PDF.

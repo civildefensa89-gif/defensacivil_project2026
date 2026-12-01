@@ -1,11 +1,16 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { listarIntervenciones } from '../api/intervenciones.js';
+import { listarTiposEvento } from '../api/tiposEvento.js';
 import { Boton } from '../components/Boton.jsx';
 import { Tabla } from '../components/Tabla.jsx';
 import { EtiquetaEstado } from '../components/EtiquetaEstado.jsx';
 
-// /actas — listado paginado, ordenado por fecha (RF10). Estados de carga + errores claros. Sin personas asistidas.
+// /actas — listado paginado + buscador histórico (RF23) + panel de filtros + limpiar. RF10.
+// OPERADOR solo busca dentro de sus propias actas (servidor). Nunca datos sensibles en resultados.
+const ESTADOS = ['ABIERTA', 'CERRADA', 'ANULADA'];
+const FILTROS_VACIOS = { fecha_desde: '', fecha_hasta: '', tipo_evento_id: '', localidad: '', estado: '', operador: '' };
+
 function formatoFecha(s) {
   if (!s) return '';
   const d = new Date(s);
@@ -15,21 +20,34 @@ function formatoFecha(s) {
 export function Actas() {
   const [actas, setActas] = useState([]);
   const [paginacion, setPaginacion] = useState({ page: 1, totalPages: 1, total: 0 });
+  const [tipos, setTipos] = useState([]);
+  const [filtros, setFiltros] = useState(FILTROS_VACIOS);
+  const [page, setPage] = useState(1);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState('');
 
-  const cargar = useCallback(async (page) => {
+  useEffect(() => { listarTiposEvento().then(setTipos).catch(() => {}); }, []);
+
+  const cargar = useCallback(async () => {
     setCargando(true); setError('');
     try {
-      const r = await listarIntervenciones({ page, limit: 20 });
-      setActas(r.datos);
-      setPaginacion(r.paginacion);
-    } catch {
-      setError('No pudimos cargar las actas. Reintentá en un momento.');
-    } finally { setCargando(false); }
-  }, []);
+      const params = { page, limit: 20 };
+      if (filtros.fecha_desde) params.fecha_desde = new Date(filtros.fecha_desde).toISOString();
+      if (filtros.fecha_hasta) params.fecha_hasta = new Date(filtros.fecha_hasta).toISOString();
+      if (filtros.tipo_evento_id) params.tipo_evento_id = filtros.tipo_evento_id;
+      if (filtros.localidad.trim()) params.localidad = filtros.localidad.trim();
+      if (filtros.estado) params.estado = filtros.estado;
+      if (filtros.operador.trim()) params.operador = filtros.operador.trim();
+      const r = await listarIntervenciones(params);
+      setActas(r.datos); setPaginacion(r.paginacion);
+    } catch { setError('No pudimos cargar las actas. Reintentá en un momento.'); }
+    finally { setCargando(false); }
+  }, [page, filtros]);
 
-  useEffect(() => { cargar(paginacion.page); }, [cargar, paginacion.page]);
+  useEffect(() => { cargar(); }, [cargar]);
+
+  function setFiltro(c, v) { setFiltros((f) => ({ ...f, [c]: v })); setPage(1); }
+  function limpiarFiltros() { setFiltros(FILTROS_VACIOS); setPage(1); }
 
   return (
     <div>
@@ -38,9 +56,25 @@ export function Actas() {
         <Link to="/actas/nueva"><Boton variante="primary">Nueva acta</Boton></Link>
       </div>
 
+      {/* Panel de filtros (RF23) + limpiar */}
+      <div className="card mb-4 grid grid-cols-1 md:grid-cols-3 gap-2">
+        <input type="date" value={filtros.fecha_desde} onChange={(e) => setFiltro('fecha_desde', e.target.value)} className="rounded border border-neutro/40 bg-superficie px-3 py-2 min-h-44" aria-label="Desde" />
+        <input type="date" value={filtros.fecha_hasta} onChange={(e) => setFiltro('fecha_hasta', e.target.value)} className="rounded border border-neutro/40 bg-superficie px-3 py-2 min-h-44" aria-label="Hasta" />
+        <select value={filtros.tipo_evento_id} onChange={(e) => setFiltro('tipo_evento_id', e.target.value)} className="rounded border border-neutro/40 bg-superficie px-3 py-2 min-h-44" aria-label="Tipo de evento">
+          <option value="">Todos los tipos</option>
+          {tipos.map((t) => <option key={t.id} value={t.id}>{t.nombre}</option>)}
+        </select>
+        <input value={filtros.localidad} onChange={(e) => setFiltro('localidad', e.target.value)} placeholder="Localidad" className="rounded border border-neutro/40 bg-superficie px-3 py-2 min-h-44" aria-label="Localidad" />
+        <select value={filtros.estado} onChange={(e) => setFiltro('estado', e.target.value)} className="rounded border border-neutro/40 bg-superficie px-3 py-2 min-h-44" aria-label="Estado">
+          <option value="">Todos los estados</option>
+          {ESTADOS.map((s) => <option key={s} value={s}>{s}</option>)}
+        </select>
+        <input value={filtros.operador} onChange={(e) => setFiltro('operador', e.target.value)} placeholder="Operador (id)" className="rounded border border-neutro/40 bg-superficie px-3 py-2 min-h-44" aria-label="Operador" />
+        <div className="md:col-span-3"><Boton variante="secondary" onClick={limpiarFiltros}>Limpiar filtros</Boton></div>
+      </div>
+
       {error ? <p className="text-error mb-3" role="alert">{error}</p> : null}
       {cargando ? <p className="text-texto-suave">Cargando…</p> : null}
-
       {!cargando && actas.length === 0 ? <p className="text-texto-suave">No hay actas todavía.</p> : null}
 
       {!cargando && actas.length > 0 ? (
@@ -56,9 +90,9 @@ export function Actas() {
             filas={actas}
           />
           <div className="flex items-center gap-3 mt-4">
-            <Boton variante="secondary" disabled={paginacion.page <= 1} onClick={() => setPaginacion({ ...paginacion, page: paginacion.page - 1 })}>Anterior</Boton>
+            <Boton variante="secondary" disabled={paginacion.page <= 1} onClick={() => setPage(paginacion.page - 1)}>Anterior</Boton>
             <span className="text-texto-suave">Página {paginacion.page} de {paginacion.totalPages} · {paginacion.total} actas</span>
-            <Boton variante="secondary" disabled={paginacion.page >= paginacion.totalPages} onClick={() => setPaginacion({ ...paginacion, page: paginacion.page + 1 })}>Siguiente</Boton>
+            <Boton variante="secondary" disabled={paginacion.page >= paginacion.totalPages} onClick={() => setPage(paginacion.page + 1)}>Siguiente</Boton>
           </div>
         </>
       ) : null}

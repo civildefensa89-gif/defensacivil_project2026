@@ -55,10 +55,19 @@ export const anularIntervencionSchema = z
 
 export const idParamSchema = z.object({ id: z.string().uuid('Identificador inválido.') });
 
-// Listado paginado y ordenado por fecha (RF10).
+// Listado paginado + ordenado por fecha (RF10) + BUSCADOR histórico con filtros (RF23, `PROMPTS-IA` Prompt 14).
+// Filtros: rango de fechas, tipo de evento, localidad, estado, operador. `no inventar`. OPERADOR solo sus propias.
 export const listarIntervencionesQuerySchema = z
   .object({
     page: z.coerce.number().int().min(1).default(1),
     limit: z.coerce.number().int().min(1).max(100).default(20),
+    // buscador (RF23)
+    fecha_desde: z.coerce.date().optional(),
+    fecha_hasta: z.coerce.date().optional(),
+    tipo_evento_id: z.string().uuid().optional(),
+    localidad: z.string().trim().max(200).optional(),
+    estado: z.enum(['ABIERTA', 'CERRADA', 'ANULADA']).optional(),
+    operador: z.string().uuid().optional(), // registrado_por; OPERADOR ignora (solo propias)
+    orden: z.enum(['asc', 'desc']).default('desc'), // orden por fecha
   })
   .strip();
