@@ -70,7 +70,7 @@
 
 ## Cierre y documentación
 
-- [ ] Prueba final de seguridad según `10-SEGURIDAD.md`.
+- [x] Prueba final de seguridad según `10-SEGURIDAD.md`.
 - [ ] Manual de usuario para Despacho y guía rápida para ciudadanos.
 - [ ] Documentación técnica final.
 - [ ] Presentación al tutor institucional y entrega del sistema.
