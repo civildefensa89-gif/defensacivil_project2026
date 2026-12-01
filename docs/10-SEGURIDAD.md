@@ -29,7 +29,7 @@ CLAVE_HASH_BUSQUEDA=cambiar-por-otro-valor-aleatorio
 TURNSTILE_SECRET=cambiar
 BACKUP_DESTINO_CREDENCIALES=ruta-o-valor-secreto
 URL_WEB_PERMITIDA=http://localhost:5173
-TELEFONO_DEFENSA_CIVIL=[TELEFONO_DEFENSA_CIVIL]
+TELEFONO_DEFENSA_CIVIL=103
 ```
 
 ## 3. Qué nunca debe llegar al navegador ni a la app

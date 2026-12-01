@@ -6,7 +6,7 @@ import { CampoFormulario } from '../components/CampoFormulario.jsx';
 import { Tarjeta } from '../components/Tarjeta.jsx';
 import { EtiquetaEstado } from '../components/EtiquetaEstado.jsx';
 
-const TELEFONO_DC = import.meta.env.VITE_TELEFONO_DEFENSA_CIVIL ?? '[TELEFONO_DEFENSA_CIVIL]';
+const TELEFONO_DC = import.meta.env.VITE_TELEFONO_DEFENSA_CIVIL ?? '103';
 const TURNSTILE_SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY ?? ''; // site key PÚBLICA, no secreto; secret server-side
 const TIPOS = ['ACCIDENTE_VIAL', 'INCENDIO', 'CLIMATICO', 'ARBOL_CAIDO', 'RESCATE_PERSONA', 'VECTORES', 'OTRO'];
 

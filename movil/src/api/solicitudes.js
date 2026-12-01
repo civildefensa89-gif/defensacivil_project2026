@@ -4,7 +4,7 @@ import { obtenerDispositivoId } from '../storage/dispositivo.js';
 // URL de la API configurable por entorno. `EXPO_PUBLIC_API_URL`. NINGÚN secreto en la app. `no inventar`.
 const API_URL = process.env.EXPO_PUBLIC_API_URL ?? 'http://localhost:3000';
 
-const TELEFONO_DC = process.env.EXPO_PUBLIC_TELEFONO_DEFENSA_CIVIL ?? '[TELEFONO_DEFENSA_CIVIL]';
+const TELEFONO_DC = process.env.EXPO_PUBLIC_TELEFONO_DEFENSA_CIVIL ?? '103';
 export { TELEFONO_DC };
 
 // POST /api/publico/solicitudes (RF11). `canal_origen=APP`. `no inventar`. CAPTCHA no aplica en APP (solo WEB). 

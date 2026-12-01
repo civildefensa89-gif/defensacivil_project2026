@@ -102,7 +102,7 @@ Ambas son de Google Fonts, gratuitas y disponibles para web y Expo. Pares altern
 | Situación | Sí | No |
 |---|---|---|
 | Alerta enviada | «Recibimos tu alerta. Tu código es **SOL-4F7K9P**.» | «La solicitud ha sido procesada exitosamente.» |
-| Sin conexión | «Tu alerta **no se envió**. Llamá al 911 o al [TELEFONO_DEFENSA_CIVIL].» | «Error de red 503.» |
+| Sin conexión | «Tu alerta **no se envió**. Llamá al 911 o al 103.» | «Error de red 503.» |
 | Falsa alarma | «Las falsas alarmas ponen en riesgo a otras personas.» | «Usted será sancionado.» |
 | Error de formulario | «Falta indicar dónde ocurre la emergencia.» | «Campo inválido.» |
 
@@ -114,4 +114,4 @@ Ambas son de Google Fonts, gratuitas y disponibles para web y Expo. Pares altern
 - [ ] Pedir a la Dirección autorización para usar el logo y, si existe, el archivo vectorial.
 - [ ] Crear la versión horizontal del logo con el nombre «SIG-DC».
 - [ ] Confirmar el eslogan con la Dirección de Defensa Civil.
-- [ ] Cargar el teléfono oficial de Defensa Civil en la configuración (`[TELEFONO_DEFENSA_CIVIL]`).
+- [ ] Cargar el teléfono oficial de Defensa Civil en la configuración (`103`).
