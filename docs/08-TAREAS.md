@@ -64,8 +64,8 @@
 - [x] RF26: ficha de siniestro en PDF.
 - [x] RF27: panel de estadísticas.
 - [x] RF28: backups diarios y semanales con bitácora.
-- [ ] RF20 y RF21: cola de envío y SMS prearmado.
-- [ ] RF29: acta desde el celular (si hay tiempo).
+- [x] RF20 y RF21: cola de envío y SMS prearmado.
+- [x] RF29: acta desde el celular (si hay tiempo).
 - [ ] RF22: alertas duplicadas (solo si sobra tiempo).
 
 ## Cierre y documentación

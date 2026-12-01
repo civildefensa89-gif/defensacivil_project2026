@@ -6,6 +6,10 @@ import NuevaAlerta from '../screens/NuevaAlerta.jsx';
 import Confirmacion from '../screens/Confirmacion.jsx';
 import Seguimiento from '../screens/Seguimiento.jsx';
 import SinConexion from '../screens/SinConexion.jsx';
+import ColaPendientes from '../screens/ColaPendientes.jsx';
+import SmsPremado from '../screens/SmsPremado.jsx';
+import PersonalLogin from '../screens/PersonalLogin.jsx';
+import NuevaActaMovil from '../screens/NuevaActaMovil.jsx';
 
 const Stack = createNativeStackNavigator();
 
@@ -26,6 +30,11 @@ export function Navegacion() {
         <Stack.Screen name="Confirmacion" component={Confirmacion} options={{ title: 'Alerta enviada' }} />
         <Stack.Screen name="Seguimiento" component={Seguimiento} options={{ title: 'Seguimiento' }} />
         <Stack.Screen name="SinConexion" component={SinConexion} options={{ title: 'Sin conexión' }} />
+        <Stack.Screen name="ColaPendientes" component={ColaPendientes} options={{ title: 'Pendientes' }} />
+        <Stack.Screen name="SmsPremado" component={SmsPremado} options={{ title: 'SMS' }} />
+        {/* `RF29` ingreso discreto del personal + nueva acta */}
+        <Stack.Screen name="PersonalLogin" component={PersonalLogin} options={{ title: 'Personal' }} />
+        <Stack.Screen name="NuevaActaMovil" component={NuevaActaMovil} options={{ title: 'Nueva acta' }} />
       </Stack.Navigator>
     </NavigationContainer>
   );
