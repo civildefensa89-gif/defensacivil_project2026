@@ -8,6 +8,11 @@ import { Actas } from './pages/Actas.jsx';
 import { FormularioActa } from './pages/FormularioActa.jsx';
 import { ActaDetalle } from './pages/ActaDetalle.jsx';
 import { UsuariosAdmin } from './pages/UsuariosAdmin.jsx';
+import { Solicitudes } from './pages/Solicitudes.jsx';
+import { SolicitudDetalle } from './pages/SolicitudDetalle.jsx';
+import { CargaManual } from './pages/CargaManual.jsx';
+import { BloqueosAdmin } from './pages/BloqueosAdmin.jsx';
+import { PublicoInicio, PublicoAlerta, PublicoSeguimiento } from './pages/Publico.jsx';
 
 const PERSONAL = ['ADMIN', 'DESPACHO', 'OPERADOR'];
 
@@ -16,6 +21,11 @@ export function App() {
   return (
     <Routes>
       <Route path="/login" element={<Login />} />
+
+      {/* Páginas públicas (docs/09-SEO): `/inicio`,`/alerta` index; `/seguimiento` noindex. Sin sesión. */}
+      <Route path="/inicio" element={<PublicoInicio />} />
+      <Route path="/alerta" element={<PublicoAlerta />} />
+      <Route path="/seguimiento" element={<PublicoSeguimiento />} />
 
       <Route
         element={(
@@ -32,8 +42,14 @@ export function App() {
         <Route path="actas/:id" element={<RutaProtegida roles={PERSONAL}><ActaDetalle /></RutaProtegida>} />
         <Route path="actas/:id/editar" element={<RutaProtegida roles={PERSONAL}><FormularioActa /></RutaProtegida>} />
 
+        {/* Solicitudes (RF14-RF18). `/nueva` antes que `/:id`. */}
+        <Route path="solicitudes" element={<RutaProtegida roles={PERSONAL}><Solicitudes /></RutaProtegida>} />
+        <Route path="solicitudes/nueva" element={<RutaProtegida roles={['ADMIN', 'DESPACHO']}><CargaManual /></RutaProtegida>} />
+        <Route path="solicitudes/:id" element={<RutaProtegida roles={PERSONAL}><SolicitudDetalle /></RutaProtegida>} />
+
         {/* Usuarios (RF02), solo ADMIN */}
         <Route path="admin/usuarios" element={<RutaProtegida roles={['ADMIN']}><UsuariosAdmin /></RutaProtegida>} />
+        <Route path="admin/bloqueos" element={<RutaProtegida roles={['ADMIN']}><BloqueosAdmin /></RutaProtegida>} />
         <Route path="admin/sistema" element={<RutaProtegida roles={['ADMIN']}><AreaAdmin /></RutaProtegida>} />
       </Route>
 

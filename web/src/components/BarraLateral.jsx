@@ -19,9 +19,19 @@ export function BarraLateral() {
         <NavLink to="/actas" className={({ isActive }) => `px-3 py-2 rounded ${isActive ? 'border-l-4 border-acento bg-white/10' : 'border-l-4 border-transparent'}`}>
           Actas
         </NavLink>
+        {usuario?.rol === 'ADMIN' || usuario?.rol === 'DESPACHO' || usuario?.rol === 'OPERADOR' ? (
+          <NavLink to="/solicitudes" className={({ isActive }) => `px-3 py-2 rounded ${isActive ? 'border-l-4 border-acento bg-white/10' : 'border-l-4 border-transparent'}`}>
+            Solicitudes
+          </NavLink>
+        ) : null}
         {usuario?.rol === 'ADMIN' ? (
           <NavLink to="/admin/usuarios" className={({ isActive }) => `px-3 py-2 rounded ${isActive ? 'border-l-4 border-acento bg-white/10' : 'border-l-4 border-transparent'}`}>
             Usuarios
+          </NavLink>
+        ) : null}
+        {usuario?.rol === 'ADMIN' ? (
+          <NavLink to="/admin/bloqueos" className={({ isActive }) => `px-3 py-2 rounded ${isActive ? 'border-l-4 border-acento bg-white/10' : 'border-l-4 border-transparent'}`}>
+            Bloqueos
           </NavLink>
         ) : null}
       </nav>
