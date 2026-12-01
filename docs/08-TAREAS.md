@@ -25,8 +25,8 @@
 - [x] RF02: gestión de usuarios.
 - [x] RF05, RF06 y RF10: crear y listar actas con número correlativo.
 - [x] RF07: personas asistidas con cifrado de campos.
-- [ ] RF08 y RF09: editar, cerrar y anular actas; tipos de evento.
-- [ ] RF04: auditoría de acciones.
+- [x] RF08: editar, cerrar y anular actas.
+- [x] RF04: auditoría de acciones.
 - [x] Pruebas de login, permisos y creación de actas.
 
 ### Web
@@ -43,15 +43,15 @@
 
 **Entregable:** canal ciudadano y bandeja de solicitudes.
 
-- [ ] Backend: RF11, RF13 y endpoints públicos con límites de frecuencia.
-- [ ] Backend: RF15 flujo de estados y RF16 conversión en acta.
-- [ ] Backend: RF17 carga manual y RF18 bloqueos.
-- [ ] Web: RF14 bandeja de solicitudes y detalle con verificación.
-- [ ] Web: RF12 formulario público con CAPTCHA y consulta de estado.
-- [ ] Web: pantalla de bloqueos para `ADMIN`.
-- [ ] Móvil: proyecto Expo con tema de la identidad.
-- [ ] Móvil: RF11 pantalla de alerta con ubicación y confirmación con código.
-- [ ] Móvil: RF19 detección de conexión y aviso «no se envió».
+- [x] Backend: RF11, RF13 y endpoints públicos con límites de frecuencia.
+- [x] Backend: RF15 flujo de estados y RF16 conversión en acta.
+- [x] Backend: RF17 carga manual y RF18 bloqueos.
+- [x] Web: RF14 bandeja de solicitudes y detalle con verificación.
+- [x] Web: RF12 formulario público con CAPTCHA y consulta de estado.
+- [x] Web: pantalla de bloqueos para `ADMIN`.
+- [x] Móvil: proyecto Expo con tema de la identidad.
+- [x] Móvil: RF11 pantalla de alerta con ubicación y confirmación con código.
+- [x] Móvil: RF19 detección de conexión y aviso «no se envió».
 - [ ] Prueba con Despacho y con algunos vecinos.
 
 ## Incremento 3 (semanas 7 a 8)
