@@ -7,6 +7,8 @@ import authRouter from './routes/auth.routes.js';
 import usuariosRouter from './routes/usuarios.routes.js';
 import tiposEventoRouter from './routes/tiposEvento.routes.js';
 import intervencionesRouter from './routes/intervenciones.routes.js';
+import solicitudesPublicasRouter from './routes/solicitudesPublicas.routes.js';
+import rateLimit from 'express-rate-limit';
 import { manejarErrores } from './middlewares/manejarErrores.js';
 import { cargarConfiguracion } from './config/env.js';
 
@@ -23,6 +25,16 @@ export function crearApp() {
   app.use('/api/usuarios', usuariosRouter);
   app.use('/api/tipos-evento', tiposEventoRouter); // kebab-case plural
   app.use('/api/intervenciones', intervencionesRouter);
+
+  // Público canal ciudadano + límite general por IP en rutas públicas (docs/10-SEGURIDAD.md §6; `express-rate-limit`).
+  const limitePublico = rateLimit({
+    windowMs: 60 * 1000,
+    max: Number(process.env.LIMITE_PUBLICO_IP_POR_MINUTO ?? 30), // 30 req/min por IP
+    standardHeaders: 'draft-7',
+    legacyHeaders: false,
+    message: { ok: false, error: { codigo: 'DEMASIADAS_SOLICITUDES', mensaje: 'Demasiadas solicitudes. Reintentá más tarde.' } },
+  });
+  app.use('/api/publico', limitePublico, solicitudesPublicasRouter);
 
   // 404: ninguna ruta coincidió.
   app.use((req, res) => {
