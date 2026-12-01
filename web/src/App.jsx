@@ -13,6 +13,7 @@ import { SolicitudDetalle } from './pages/SolicitudDetalle.jsx';
 import { CargaManual } from './pages/CargaManual.jsx';
 import { BloqueosAdmin } from './pages/BloqueosAdmin.jsx';
 import { PublicoInicio, PublicoAlerta, PublicoSeguimiento } from './pages/Publico.jsx';
+import { Reportes } from './pages/Reportes.jsx';
 
 const PERSONAL = ['ADMIN', 'DESPACHO', 'OPERADOR'];
 
@@ -50,6 +51,9 @@ export function App() {
         {/* Usuarios (RF02), solo ADMIN */}
         <Route path="admin/usuarios" element={<RutaProtegida roles={['ADMIN']}><UsuariosAdmin /></RutaProtegida>} />
         <Route path="admin/bloqueos" element={<RutaProtegida roles={['ADMIN']}><BloqueosAdmin /></RutaProtegida>} />
+
+        {/* Reportes (RF24-RF27) DESPACHO/ADMIN */}
+        <Route path="reportes" element={<RutaProtegida roles={['ADMIN', 'DESPACHO']}><Reportes /></RutaProtegida>} />
         <Route path="admin/sistema" element={<RutaProtegida roles={['ADMIN']}><AreaAdmin /></RutaProtegida>} />
       </Route>
 

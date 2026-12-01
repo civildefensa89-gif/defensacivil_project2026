@@ -59,10 +59,10 @@
 **Entregable:** búsqueda, reportes, respaldos y mejoras móviles.
 
 - [x] RF23: buscador histórico con filtros.
-- [ ] RF24: planilla diario de guardia en PDF.
-- [ ] RF25: informe estadístico en PDF y Excel.
-- [ ] RF26: ficha de siniestro en PDF.
-- [ ] RF27: panel de estadísticas.
+- [x] RF24: planilla diario de guardia en PDF.
+- [x] RF25: informe estadístico en PDF y Excel.
+- [x] RF26: ficha de siniestro en PDF.
+- [x] RF27: panel de estadísticas.
 - [ ] RF28: backups diarios y semanales con bitácora.
 - [ ] RF20 y RF21: cola de envío y SMS prearmado.
 - [ ] RF29: acta desde el celular (si hay tiempo).
