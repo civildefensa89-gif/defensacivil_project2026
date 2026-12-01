@@ -46,6 +46,7 @@
     "@prisma/client@6.19.3": true,
     "@prisma/engines@6.19.3": true,
     "bcrypt@6.0.0": true,
-    "prisma@6.19.3": true
+    "prisma@6.19.3": true,
+    "@embedded-postgres/windows-x64@19.0.0-beta.20": true
   }
 }

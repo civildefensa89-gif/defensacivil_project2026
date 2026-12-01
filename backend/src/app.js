@@ -8,6 +8,8 @@ import usuariosRouter from './routes/usuarios.routes.js';
 import tiposEventoRouter from './routes/tiposEvento.routes.js';
 import intervencionesRouter from './routes/intervenciones.routes.js';
 import solicitudesPublicasRouter from './routes/solicitudesPublicas.routes.js';
+import solicitudesRouter from './routes/solicitudes.routes.js';
+import bloqueosRouter from './routes/bloqueos.routes.js';
 import rateLimit from 'express-rate-limit';
 import { manejarErrores } from './middlewares/manejarErrores.js';
 import { cargarConfiguracion } from './config/env.js';
@@ -35,6 +37,9 @@ export function crearApp() {
     message: { ok: false, error: { codigo: 'DEMASIADAS_SOLICITUDES', mensaje: 'Demasiadas solicitudes. Reintentá más tarde.' } },
   });
   app.use('/api/publico', limitePublico, solicitudesPublicasRouter);
+
+  app.use('/api/solicitudes', solicitudesRouter); // bandeja + estados + conversión + carga manual (RF14-RF17)
+  app.use('/api/bloqueos', bloqueosRouter); // solo ADMIN (RF18)
 
   // 404: ninguna ruta coincidió.
   app.use((req, res) => {
