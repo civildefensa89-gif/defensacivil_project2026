@@ -11,6 +11,7 @@ import solicitudesPublicasRouter from './routes/solicitudesPublicas.routes.js';
 import solicitudesRouter from './routes/solicitudes.routes.js';
 import bloqueosRouter from './routes/bloqueos.routes.js';
 import reportesRouter from './routes/reportes.routes.js';
+import backupsRouter from './routes/backups.routes.js';
 import rateLimit from 'express-rate-limit';
 import { manejarErrores } from './middlewares/manejarErrores.js';
 import { cargarConfiguracion } from './config/env.js';
@@ -43,6 +44,8 @@ export function crearApp() {
   app.use('/api/bloqueos', bloqueosRouter); // solo ADMIN (RF18)
 
   app.use('/api/reportes', reportesRouter); // RF24-RF27 DESPACHO/ADMIN
+
+  app.use('/api/backups', backupsRouter); // RF28 solo ADMIN
 
   // 404: ninguna ruta coincidió.
   app.use((req, res) => {

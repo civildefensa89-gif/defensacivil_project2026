@@ -63,7 +63,7 @@
 - [x] RF25: informe estadístico en PDF y Excel.
 - [x] RF26: ficha de siniestro en PDF.
 - [x] RF27: panel de estadísticas.
-- [ ] RF28: backups diarios y semanales con bitácora.
+- [x] RF28: backups diarios y semanales con bitácora.
 - [ ] RF20 y RF21: cola de envío y SMS prearmado.
 - [ ] RF29: acta desde el celular (si hay tiempo).
 - [ ] RF22: alertas duplicadas (solo si sobra tiempo).
