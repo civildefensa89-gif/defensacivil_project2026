@@ -16,6 +16,14 @@ export function BarraLateral() {
         <NavLink to="/" end className={({ isActive }) => `px-3 py-2 rounded ${isActive ? 'border-l-4 border-acento bg-white/10' : 'border-l-4 border-transparent'}`}>
           Inicio
         </NavLink>
+        <NavLink to="/actas" className={({ isActive }) => `px-3 py-2 rounded ${isActive ? 'border-l-4 border-acento bg-white/10' : 'border-l-4 border-transparent'}`}>
+          Actas
+        </NavLink>
+        {usuario?.rol === 'ADMIN' ? (
+          <NavLink to="/admin/usuarios" className={({ isActive }) => `px-3 py-2 rounded ${isActive ? 'border-l-4 border-acento bg-white/10' : 'border-l-4 border-transparent'}`}>
+            Usuarios
+          </NavLink>
+        ) : null}
       </nav>
 
       <div className="mt-auto text-sm text-white/80">

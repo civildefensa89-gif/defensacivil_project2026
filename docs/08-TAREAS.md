@@ -32,8 +32,8 @@
 ### Web
 - [x] Proyecto Vite con Tailwind y tokens de la identidad.
 - [x] Pantalla de login y rutas protegidas por rol.
-- [ ] Listado de actas, formulario de nueva acta y detalle.
-- [ ] Administración de usuarios.
+- [x] Listado de actas, formulario de nueva acta y detalle.
+- [x] Administración de usuarios.
 
 ### Cierre del incremento
 - [ ] Probar con el personal de Despacho y anotar sugerencias.

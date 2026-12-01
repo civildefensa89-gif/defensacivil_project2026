@@ -4,8 +4,14 @@ import { Layout } from './components/Layout.jsx';
 import { Login } from './pages/Login.jsx';
 import { Inicio } from './pages/Inicio.jsx';
 import { AreaAdmin } from './pages/AreaAdmin.jsx';
+import { Actas } from './pages/Actas.jsx';
+import { FormularioActa } from './pages/FormularioActa.jsx';
+import { ActaDetalle } from './pages/ActaDetalle.jsx';
+import { UsuariosAdmin } from './pages/UsuariosAdmin.jsx';
 
-// Rutas protegidas por rol con React Router. No se construyen pantallas de actas (Prompt 9).
+const PERSONAL = ['ADMIN', 'DESPACHO', 'OPERADOR'];
+
+// Rutas protegidas por rol con React Router. RBAC real en servidor; el frontend solo esconde.
 export function App() {
   return (
     <Routes>
@@ -20,15 +26,15 @@ export function App() {
       >
         <Route index element={<Inicio />} />
 
-        {/* Ruta restringida por rol: un rol sin permiso NO la ve (además de validación en servidor). */}
-        <Route
-          path="admin/sistema"
-          element={(
-            <RutaProtegida roles={['ADMIN']}>
-              <AreaAdmin />
-            </RutaProtegida>
-          )}
-        />
+        {/* Actas (RF05/RF07/RF08/RF10) */}
+        <Route path="actas" element={<RutaProtegida roles={PERSONAL}><Actas /></RutaProtegida>} />
+        <Route path="actas/nueva" element={<RutaProtegida roles={PERSONAL}><FormularioActa /></RutaProtegida>} />
+        <Route path="actas/:id" element={<RutaProtegida roles={PERSONAL}><ActaDetalle /></RutaProtegida>} />
+        <Route path="actas/:id/editar" element={<RutaProtegida roles={PERSONAL}><FormularioActa /></RutaProtegida>} />
+
+        {/* Usuarios (RF02), solo ADMIN */}
+        <Route path="admin/usuarios" element={<RutaProtegida roles={['ADMIN']}><UsuariosAdmin /></RutaProtegida>} />
+        <Route path="admin/sistema" element={<RutaProtegida roles={['ADMIN']}><AreaAdmin /></RutaProtegida>} />
       </Route>
 
       <Route path="*" element={<Login />} />
