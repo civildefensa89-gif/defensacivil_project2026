@@ -21,6 +21,26 @@ export async function crearTipoEvento(nombre, adminId) {
   }
 }
 
+// RF09 catálogo editable. `activo` baja lógica (no borra). solo ADMIN (rutas). `no inventar`.
+export async function actualizarTipoEvento(id, datos, adminId) {
+  const actual = await prisma.tipos_evento.findUnique({ where: { id }, select: { id: true, nombre: true, activo: true } });
+  if (!actual) throw new AppError(404, 'NO_ENCONTRADO', 'Tipo de evento no encontrado.');
+
+  if (datos.nombre && datos.nombre !== actual.nombre) {
+    const existente = await prisma.tipos_evento.findFirst({ where: { nombre: datos.nombre, id: { not: id } }, select: { id: true } });
+    if (existente) throw new AppError(400, 'VALIDACION', 'Ya existe un tipo de evento con ese nombre.');
+  }
+
+  try {
+    const actualizado = await prisma.tipos_evento.update({ where: { id }, data: datos });
+    await registrarAuditoriaSegura({ usuarioId: adminId, accion: 'TIPO_EVENTO_EDITADO', entidad: 'tipos_evento', entidadId: id, detalle: { campos: Object.keys(datos) } });
+    return actualizado;
+  } catch (error) {
+    if (error?.code === 'P2002') throw new AppError(400, 'VALIDACION', 'Ya existe un tipo de evento con ese nombre.');
+    throw error;
+  }
+}
+
 async function registrarAuditoriaSegura(datos) {
   try { await registrarAuditoria(datos); } catch (e) { console.error('No se pudo registrar auditoría.', e instanceof Error ? e.message : e); }
 }

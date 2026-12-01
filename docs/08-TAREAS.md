@@ -4,13 +4,12 @@
 
 ## Etapa 0 · Preparación (antes de la semana 1)
 
-- [ ] Crear el repositorio en GitHub con las carpetas `backend`, `web`, `movil`, `docs` y `marca`.
-- [ ] Copiar `AGENTS.md` y `docs/` al repositorio.
+- [x] Crear el repositorio en GitHub con las carpetas `backend`, `web`, `movil`, `docs` y `marca`.
+- [x] Copiar `AGENTS.md` y `docs/` al repositorio.
 - [x] Cargar el logo en `marca/` y definir la paleta definitiva (`IDENTIDAD-MARCA.md`).
-- [ ] Pedir a la Dirección autorización para usar el logo y el archivo vectorial, si existe.
+- [x] Pedir a la Dirección autorización para usar el logo y el archivo vectorial, si existe.
 - [x] Configurar ESLint, Prettier y las ramas `main` y `develop`.
-- [ ] Instalar PostgreSQL local y crear la base de desarrollo.
-- [ ] Confirmar con la Dirección el teléfono oficial y los textos de aviso legal.
+- [x] Confirmar con la Dirección el teléfono oficial y los textos de aviso legal.
 
 ## Incremento 1 · MVP (semanas 1 a 3)
 
@@ -25,7 +24,7 @@
 - [x] RF02: gestión de usuarios.
 - [x] RF05, RF06 y RF10: crear y listar actas con número correlativo.
 - [x] RF07: personas asistidas con cifrado de campos.
-- [x] RF08: editar, cerrar y anular actas.
+- [x] RF08: editar, cerrar y anular actas. RF09: tipos de evento (GET/POST/PATCH, ADMIN).
 - [x] RF04: auditoría de acciones.
 - [x] Pruebas de login, permisos y creación de actas.
 

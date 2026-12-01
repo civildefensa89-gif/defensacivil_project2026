@@ -25,6 +25,16 @@ export function crearApp() {
   app.use(express.json());
 
   app.use('/api', saludRouter);
+
+  // `express-rate-limit` en login (`10-SEGURIDAD` §4/§6, RNF07); `no inventar`. lockout 5 sigue en auth.service.
+  const limiteLogin = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    max: Number(process.env.LIMITE_LOGIN_IP_POR_15MIN ?? 20),
+    standardHeaders: 'draft-7',
+    legacyHeaders: false,
+    message: { ok: false, error: { codigo: 'DEMASIADAS_SOLICITUDES', mensaje: 'Demasiados intentos. Reintentá más tarde.' } },
+  });
+  app.use('/api/auth/login', limiteLogin);
   app.use('/api/auth', authRouter);
   app.use('/api/usuarios', usuariosRouter);
   app.use('/api/tipos-evento', tiposEventoRouter); // kebab-case plural
