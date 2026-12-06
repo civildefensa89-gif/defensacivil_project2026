@@ -18,6 +18,7 @@ import { cargarConfiguracion } from './config/env.js';
 
 export function crearApp() {
   const app = express();
+  app.set('trust proxy', 1);
   const config = cargarConfiguracion();
 
   app.use(helmet());
