@@ -34,6 +34,11 @@ export function BarraLateral() {
             Bloqueos
           </NavLink>
         ) : null}
+        {usuario?.rol === 'DESPACHO' ? (
+          <NavLink to="/reportes" className={({ isActive }) => `px-3 py-2 rounded ${isActive ? 'border-l-4 border-acento bg-white/10' : 'border-l-4 border-transparent'}`}>
+            Reportes
+          </NavLink>
+        ) : null}
         {usuario?.rol === 'ADMIN' || usuario?.rol === 'DESPACHO' ? (
           <NavLink to="/reportes" className={({ isActive }) => `px-3 py-2 rounded ${isActive ? 'border-l-4 border-acento bg-white/10' : 'border-l-4 border-transparent'}`}>
             Reportes
