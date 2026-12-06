@@ -9,7 +9,7 @@ export function Inicio() {
       <h1 className="text-2xl font-titulos font-bold text-texto mb-2">Inicio</h1>
       <Tarjeta>
         <p>Hola, {usuario?.nombre}. Bienvenido a SIG-DC.</p>
-        <p className="text-texto-suave mt-1">Las pantallas de actas se construyen en el siguiente paso.</p>
+        <p className="text-texto-suave mt-1">Gestión de actas, solicitudes, reportes y administración de Defensa Civil Tinogasta.</p>
       </Tarjeta>
     </div>
   );
