@@ -4,9 +4,9 @@ import { BarraLateral } from './BarraLateral.jsx';
 // Layout con barra lateral.
 export function Layout() {
   return (
-    <div className="flex min-h-screen bg-fondo">
+    <div className="flex min-h-screen bg-fondo flex-col lg:flex-row">
       <BarraLateral />
-      <main className="flex-1 p-6">
+      <main className="flex-1 min-w-0 p-4 sm:p-6">
         <Outlet />
       </main>
     </div>

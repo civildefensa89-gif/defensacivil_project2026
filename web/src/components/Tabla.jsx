@@ -2,7 +2,7 @@
 export function Tabla({ columnas = [], filas = [], className = '' }) {
   return (
     <div className={`overflow-x-auto rounded ${className}`}>
-      <table className="w-full border-collapse text-sm">
+      <table className="w-full min-w-max border-collapse text-sm">
         <thead>
           <tr className="bg-secundario text-white">
             {columnas.map((c) => (

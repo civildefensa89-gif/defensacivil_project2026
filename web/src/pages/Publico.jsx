@@ -73,7 +73,7 @@ export function PublicoAlerta() {
         <Tarjeta>
           <label className="block mb-4">
             <span className="block mb-1 font-titulos font-semibold">Tipo de emergencia</span>
-            <select value={form.tipo_emergencia} onChange={(e) => set('tipo_emergencia', e.target.value)} className="rounded border border-neutro/40 bg-superficie px-3 py-2 min-h-44">
+            <select value={form.tipo_emergencia} onChange={(e) => set('tipo_emergencia', e.target.value)} className="w-full rounded border border-neutro/40 bg-superficie px-3 py-2 min-h-44">
               {TIPOS.map((t) => <option key={t} value={t}>{t}</option>)}
             </select>
           </label>
