@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Tokens adicionales (docs/06-DISENO-UI.md). No HEX suelto en componentes; usar clases Tailwind. */
+:root {
+  --radio: 8px;
+  --fuente-titulos: 'Montserrat', system-ui, sans-serif;
+  --fuente-texto: 'Roboto', system-ui, sans-serif;
+}
+
+html { font-size: 16px; }
+body {
+  margin: 0;
+  background-color: theme('colors.fondo');
+  color: theme('colors.texto');
+  font-family: var(--fuente-texto);
+}
+h1, h2, h3, h4, button { font-family: var(--fuente-titulos); }
+
+/* Enlaces: color primario + subrayado al pasar el mouse (06-DISENO-UI §3). */
+a { color: theme('colors.primario'); }
+a:hover { text-decoration: underline; }
+
+/* Foco visible (accesibilidad 06-DISENO-UI §5). */
+:focus-visible { outline: 2px solid theme('colors.primario'); outline-offset: 2px; }
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded px-4 py-2 font-titulos font-semibold transition-colors min-h-44;
+  }
+  .btn-primary { @apply btn bg-primario text-white hover:bg-primario/90; }
+  .btn-secondary { @apply btn border border-primario text-primario bg-transparent hover:bg-azul-suave; }
+  .btn-danger { @apply btn bg-error text-white hover:bg-error/90; }
+  .card { @apply bg-superficie rounded border border-neutro/30 shadow-sm p-4; }
+}

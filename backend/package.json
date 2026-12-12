@@ -11,23 +11,46 @@
     "dev": "node --watch src/server.js",
     "start": "node src/server.js",
     "lint": "eslint .",
-    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js --passWithNoTests"
+    "test": "node scripts/run-tests.mjs",
+    "seed": "node prisma/seed.js"
   },
   "jest": {
     "testEnvironment": "node"
   },
+  "prisma": {
+    "seed": "node prisma/seed.js"
+  },
   "dependencies": {
+    "@prisma/client": "^6.19.3",
+    "bcrypt": "^6.0.0",
     "cors": "^2.8.6",
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
-    "helmet": "^8.3.0"
+    "express-rate-limit": "^8.7.5",
+    "googleapis": "^190.0.0",
+    "helmet": "^8.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "node-cron": "^4.6.0",
+    "pdfkit": "^0.21.0",
+    "prisma": "^6.19.3",
+    "xlsx": "^0.18.5",
+    "zod": "^3.25.76"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "embedded-postgres": "^19.0.0-beta.20",
     "eslint": "^10.15.0",
     "globals": "^17.14.0",
     "jest": "^30.5.2",
     "prettier": "^3.10.1",
     "supertest": "^7.3.2"
+  },
+  "allowScripts": {
+    "@parcel/watcher@2.6.0": true,
+    "@prisma/client@6.19.3": true,
+    "@prisma/engines@6.19.3": true,
+    "bcrypt@6.0.0": true,
+    "prisma@6.19.3": true,
+    "@embedded-postgres/windows-x64@19.0.0-beta.20": true
   }
 }

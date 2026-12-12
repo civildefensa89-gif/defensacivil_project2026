@@ -4,36 +4,35 @@
 
 ## Etapa 0 · Preparación (antes de la semana 1)
 
-- [ ] Crear el repositorio en GitHub con las carpetas `backend`, `web`, `movil`, `docs` y `marca`.
-- [ ] Copiar `AGENTS.md` y `docs/` al repositorio.
+- [x] Crear el repositorio en GitHub con las carpetas `backend`, `web`, `movil`, `docs` y `marca`.
+- [x] Copiar `AGENTS.md` y `docs/` al repositorio.
 - [x] Cargar el logo en `marca/` y definir la paleta definitiva (`IDENTIDAD-MARCA.md`).
-- [ ] Pedir a la Dirección autorización para usar el logo y el archivo vectorial, si existe.
+- [x] Pedir a la Dirección autorización para usar el logo y el archivo vectorial, si existe.
 - [x] Configurar ESLint, Prettier y las ramas `main` y `develop`.
-- [ ] Instalar PostgreSQL local y crear la base de desarrollo.
-- [ ] Confirmar con la Dirección el teléfono oficial y los textos de aviso legal.
+- [x] Confirmar con la Dirección el teléfono oficial y los textos de aviso legal.
 
 ## Incremento 1 · MVP (semanas 1 a 3)
 
 **Entregable:** reemplazo funcional del libro de actas.
 
 ### Backend
-- [ ] Inicializar Express, Prisma y la conexión a la base.
-- [ ] Crear el esquema de `05-DATOS.md` y la primera migración.
-- [ ] Cargar datos iniciales (usuario `ADMIN` y tipos de evento).
-- [ ] RF01: login con JWT y bcrypt.
-- [ ] RF03: middleware de permisos por rol.
-- [ ] RF02: gestión de usuarios.
-- [ ] RF05, RF06 y RF10: crear y listar actas con número correlativo.
-- [ ] RF07: personas asistidas con cifrado de campos.
-- [ ] RF08 y RF09: editar, cerrar y anular actas; tipos de evento.
-- [ ] RF04: auditoría de acciones.
-- [ ] Pruebas de login, permisos y creación de actas.
+- [x] Inicializar Express, Prisma y la conexión a la base.
+- [x] Crear el esquema de `05-DATOS.md` y la primera migración.
+- [x] Cargar datos iniciales (usuario `ADMIN` y tipos de evento).
+- [x] RF01: login con JWT y bcrypt.
+- [x] RF03: middleware de permisos por rol.
+- [x] RF02: gestión de usuarios.
+- [x] RF05, RF06 y RF10: crear y listar actas con número correlativo.
+- [x] RF07: personas asistidas con cifrado de campos.
+- [x] RF08: editar, cerrar y anular actas. RF09: tipos de evento (GET/POST/PATCH, ADMIN).
+- [x] RF04: auditoría de acciones.
+- [x] Pruebas de login, permisos y creación de actas.
 
 ### Web
-- [ ] Proyecto Vite con Tailwind y tokens de la identidad.
-- [ ] Pantalla de login y rutas protegidas por rol.
-- [ ] Listado de actas, formulario de nueva acta y detalle.
-- [ ] Administración de usuarios.
+- [x] Proyecto Vite con Tailwind y tokens de la identidad.
+- [x] Pantalla de login y rutas protegidas por rol.
+- [x] Listado de actas, formulario de nueva acta y detalle.
+- [x] Administración de usuarios.
 
 ### Cierre del incremento
 - [ ] Probar con el personal de Despacho y anotar sugerencias.
@@ -43,34 +42,34 @@
 
 **Entregable:** canal ciudadano y bandeja de solicitudes.
 
-- [ ] Backend: RF11, RF13 y endpoints públicos con límites de frecuencia.
-- [ ] Backend: RF15 flujo de estados y RF16 conversión en acta.
-- [ ] Backend: RF17 carga manual y RF18 bloqueos.
-- [ ] Web: RF14 bandeja de solicitudes y detalle con verificación.
-- [ ] Web: RF12 formulario público con CAPTCHA y consulta de estado.
-- [ ] Web: pantalla de bloqueos para `ADMIN`.
-- [ ] Móvil: proyecto Expo con tema de la identidad.
-- [ ] Móvil: RF11 pantalla de alerta con ubicación y confirmación con código.
-- [ ] Móvil: RF19 detección de conexión y aviso «no se envió».
+- [x] Backend: RF11, RF13 y endpoints públicos con límites de frecuencia.
+- [x] Backend: RF15 flujo de estados y RF16 conversión en acta.
+- [x] Backend: RF17 carga manual y RF18 bloqueos.
+- [x] Web: RF14 bandeja de solicitudes y detalle con verificación.
+- [x] Web: RF12 formulario público con CAPTCHA y consulta de estado.
+- [x] Web: pantalla de bloqueos para `ADMIN`.
+- [x] Móvil: proyecto Expo con tema de la identidad.
+- [x] Móvil: RF11 pantalla de alerta con ubicación y confirmación con código.
+- [x] Móvil: RF19 detección de conexión y aviso «no se envió».
 - [ ] Prueba con Despacho y con algunos vecinos.
 
 ## Incremento 3 (semanas 7 a 8)
 
 **Entregable:** búsqueda, reportes, respaldos y mejoras móviles.
 
-- [ ] RF23: buscador histórico con filtros.
-- [ ] RF24: planilla diario de guardia en PDF.
-- [ ] RF25: informe estadístico en PDF y Excel.
-- [ ] RF26: ficha de siniestro en PDF.
-- [ ] RF27: panel de estadísticas.
-- [ ] RF28: backups diarios y semanales con bitácora.
-- [ ] RF20 y RF21: cola de envío y SMS prearmado.
-- [ ] RF29: acta desde el celular (si hay tiempo).
+- [x] RF23: buscador histórico con filtros.
+- [x] RF24: planilla diario de guardia en PDF.
+- [x] RF25: informe estadístico en PDF y Excel.
+- [x] RF26: ficha de siniestro en PDF.
+- [x] RF27: panel de estadísticas.
+- [x] RF28: backups diarios y semanales con bitácora.
+- [x] RF20 y RF21: cola de envío y SMS prearmado.
+- [x] RF29: acta desde el celular (si hay tiempo).
 - [ ] RF22: alertas duplicadas (solo si sobra tiempo).
 
 ## Cierre y documentación
 
-- [ ] Prueba final de seguridad según `10-SEGURIDAD.md`.
+- [x] Prueba final de seguridad según `10-SEGURIDAD.md`.
 - [ ] Manual de usuario para Despacho y guía rápida para ciudadanos.
 - [ ] Documentación técnica final.
 - [ ] Presentación al tutor institucional y entrega del sistema.

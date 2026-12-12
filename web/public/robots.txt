@@ -1,0 +1,10 @@
+# docs/09-SEO.md — solo páginas públicas se indexan. `[DOMINIO]` pendiente.
+User-agent: *
+Allow: /inicio
+Allow: /alerta
+Disallow: /login
+Disallow: /admin
+Disallow: /actas
+Disallow: /solicitudes
+Disallow: /seguimiento
+Sitemap: https://[DOMINIO]/sitemap.xml
