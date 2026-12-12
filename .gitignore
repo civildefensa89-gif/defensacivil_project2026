@@ -25,3 +25,6 @@ Thumbs.db
 .pg-embedded*/
 .pg-403/
 .pg-p*/
+
+# Vercel
+.vercel/
