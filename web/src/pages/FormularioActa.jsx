@@ -176,7 +176,7 @@ export function FormularioActa() {
           {!esOperador && agentes.length === 0 ? <p className="text-sm text-texto-suave mt-2">No hay personal disponible.</p> : null}
         </Tarjeta>
 
-        <div className="flex gap-3">
+        <div className="flex flex-wrap gap-3">
           <Boton type="submit" variante="primary" disabled={enviando}>{enviando ? 'Guardando…' : 'Guardar acta'}</Boton>
           <Boton type="button" variante="secondary" onClick={() => navigate(-1)}>Cancelar</Boton>
         </div>

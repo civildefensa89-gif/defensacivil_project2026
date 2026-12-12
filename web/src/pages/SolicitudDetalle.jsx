@@ -58,7 +58,7 @@ export function SolicitudDetalle() {
 
   return (
     <div className="max-w-3xl">
-      <div className="flex items-center justify-between mb-4">
+      <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
         <h1 className="text-2xl font-titulos font-bold text-texto">Solicitud {s.codigo_seguimiento}</h1>
         <EtiquetaEstado estado={s.estado} />
       </div>

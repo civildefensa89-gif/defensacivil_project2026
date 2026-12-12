@@ -51,7 +51,7 @@ export function Actas() {
 
   return (
     <div>
-      <div className="flex items-center justify-between mb-4">
+      <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
         <h1 className="text-2xl font-titulos font-bold text-texto">Actas</h1>
         <Link to="/actas/nueva"><Boton variante="primary">Nueva acta</Boton></Link>
       </div>
@@ -89,7 +89,7 @@ export function Actas() {
             ]}
             filas={actas}
           />
-          <div className="flex items-center gap-3 mt-4">
+          <div className="flex flex-wrap items-center gap-3 mt-4">
             <Boton variante="secondary" disabled={paginacion.page <= 1} onClick={() => setPage(paginacion.page - 1)}>Anterior</Boton>
             <span className="text-texto-suave">Página {paginacion.page} de {paginacion.totalPages} · {paginacion.total} actas</span>
             <Boton variante="secondary" disabled={paginacion.page >= paginacion.totalPages} onClick={() => setPage(paginacion.page + 1)}>Siguiente</Boton>

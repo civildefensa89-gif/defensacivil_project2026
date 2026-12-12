@@ -37,7 +37,7 @@ export function Solicitudes() {
 
   return (
     <div>
-      <div className="flex items-center justify-between mb-4">
+      <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
         <h1 className="text-2xl font-titulos font-bold text-texto">Solicitudes</h1>
         {puedeGestionar ? <Link to="/solicitudes/nueva"><Boton variante="secondary">Carga manual</Boton></Link> : null}
       </div>

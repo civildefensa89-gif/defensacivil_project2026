@@ -115,7 +115,7 @@ export function UsuariosAdmin() {
 
       {/* Edición */}
       {editando ? (
-        <div className="fixed inset-0 bg-black/40 flex items-center justify-center p-4" role="dialog" aria-modal="true">
+        <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4" role="dialog" aria-modal="true">
           <Tarjeta className="w-full max-w-md">
             <h2 className="font-titulos font-semibold text-texto mb-2">Editar usuario</h2>
             <form onSubmit={guardarEdicion} noValidate>
