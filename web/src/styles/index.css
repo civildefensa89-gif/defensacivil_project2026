@@ -9,7 +9,10 @@
   --fuente-texto: 'Roboto', system-ui, sans-serif;
 }
 
-html { font-size: 16px; }
+html { font-size: 16px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+/* Compensación para navegadores móviles que ignoran viewport y achican la página. */
+html.forzar-escala-movil .min-h-44 { min-height: 2.75rem; }
+html.forzar-escala-movil .min-h-56 { min-height: 3.5rem; }
 body {
   margin: 0;
   background-color: theme('colors.fondo');
