@@ -17,15 +17,42 @@ function programarPitidos(ctx) {
   });
 }
 
+function obtenerContexto() {
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  if (!AudioCtx) return null;
+  contexto = contexto ?? new AudioCtx();
+  return contexto;
+}
+
+// Los navegadores móviles exigen una interacción del usuario antes de reproducir audio.
+// Al primer toque/click dejamos el contexto listo para el próximo pitido.
+export function prepararSonidoAlerta() {
+  const desbloquear = () => {
+    try {
+      const ctx = obtenerContexto();
+      if (ctx?.state === 'suspended') ctx.resume().catch(() => {});
+    } catch {
+      // Sin audio, la alerta visual sigue funcionando.
+    }
+    window.removeEventListener('pointerdown', desbloquear);
+    window.removeEventListener('keydown', desbloquear);
+  };
+  window.addEventListener('pointerdown', desbloquear, { once: true });
+  window.addEventListener('keydown', desbloquear, { once: true });
+  return () => {
+    window.removeEventListener('pointerdown', desbloquear);
+    window.removeEventListener('keydown', desbloquear);
+  };
+}
+
 export function reproducirSonidoAlerta() {
   try {
-    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    if (!AudioCtx) return;
-    contexto = contexto ?? new AudioCtx();
-    if (contexto.state === 'suspended') {
-      contexto.resume().then(() => programarPitidos(contexto)).catch(() => {});
+    const ctx = obtenerContexto();
+    if (!ctx) return;
+    if (ctx.state === 'suspended') {
+      ctx.resume().then(() => programarPitidos(ctx)).catch(() => {});
     } else {
-      programarPitidos(contexto);
+      programarPitidos(ctx);
     }
   } catch {
     // Si el navegador bloquea el audio automático, la alerta visual sigue funcionando.

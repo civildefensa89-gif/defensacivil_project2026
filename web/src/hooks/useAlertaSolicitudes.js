@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { listarSolicitudes } from '../api/solicitudes.js';
-import { reproducirSonidoAlerta } from '../utils/sonidoAlerta.js';
+import { prepararSonidoAlerta, reproducirSonidoAlerta } from '../utils/sonidoAlerta.js';
 
 const INTERVALO_MS = 10000;
 const VENTANA_MS = 2 * 60 * 1000;
@@ -20,6 +20,7 @@ export function useAlertaSolicitudes(habilitado = true) {
       return undefined;
     }
     let activo = true;
+    const limpiarAudio = prepararSonidoAlerta();
 
     async function revisar() {
       try {
@@ -49,7 +50,7 @@ export function useAlertaSolicitudes(habilitado = true) {
 
     revisar();
     const temporizador = setInterval(revisar, INTERVALO_MS);
-    return () => { activo = false; clearInterval(temporizador); };
+    return () => { activo = false; clearInterval(temporizador); limpiarAudio(); };
   }, [habilitado]);
 
   function descartar() {
