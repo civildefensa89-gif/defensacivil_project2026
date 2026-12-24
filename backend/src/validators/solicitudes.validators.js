@@ -41,3 +41,4 @@ export const listarSolicitudesQuerySchema = z
   .strip();
 
 export const idParamSchema = z.object({ id: z.string().uuid('Identificador inválido.') });
+export const descartarAlertasSchema = z.object({ ids: z.array(z.string().uuid('Identificador inválido.')).min(1).max(100) }).strict();

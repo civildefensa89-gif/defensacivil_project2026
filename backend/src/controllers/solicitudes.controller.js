@@ -1,5 +1,5 @@
-import { listarSolicitudes, obtenerSolicitud, cambiarEstado, crearSolicitudManual, convertirEnActa, eliminarSolicitud } from '../services/solicitudes.service.js';
-import { cambiarEstadoSchema, convertirEnActaSchema, crearSolicitudManualSchema, idParamSchema, listarSolicitudesQuerySchema } from '../validators/solicitudes.validators.js';
+import { listarSolicitudes, obtenerSolicitud, cambiarEstado, crearSolicitudManual, convertirEnActa, eliminarSolicitud, listarAlertasPendientes, descartarAlertas } from '../services/solicitudes.service.js';
+import { cambiarEstadoSchema, convertirEnActaSchema, crearSolicitudManualSchema, descartarAlertasSchema, idParamSchema, listarSolicitudesQuerySchema } from '../validators/solicitudes.validators.js';
 import { AppError } from '../utils/AppError.js';
 
 function parse(schema, data, mensaje = 'Datos inválidos.') {
@@ -33,4 +33,10 @@ export async function eliminarCtrl(req, res, next) {
   try {
     return res.status(200).json({ ok: true, datos: await eliminarSolicitud(parse(idParamSchema, req.params).id, req.usuario) });
   } catch (e) { return next(e); }
+}
+export async function listarAlertasPendientesCtrl(req, res, next) {
+  try { return res.status(200).json({ ok: true, datos: await listarAlertasPendientes(req.usuario) }); } catch (e) { return next(e); }
+}
+export async function descartarAlertasCtrl(req, res, next) {
+  try { return res.status(200).json({ ok: true, datos: await descartarAlertas(parse(descartarAlertasSchema, req.body).ids, req.usuario) }); } catch (e) { return next(e); }
 }
