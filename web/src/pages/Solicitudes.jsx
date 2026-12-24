@@ -12,10 +12,20 @@ const TIPOS = ['ACCIDENTE_VIAL', 'INCENDIO', 'CLIMATICO', 'ARBOL_CAIDO', 'RESCAT
 
 function IconoBasura() {
   return (
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-5 w-5" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-4 w-4" aria-hidden="true">
       <path strokeLinecap="round" strokeLinejoin="round" d="M6 7h12M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2m-8 0 .8 12a1 1 0 0 0 1 .9h6.4a1 1 0 0 0 1-.9L17 7M10 11v5m4-5v5" />
     </svg>
   );
+}
+
+function formatoFecha(s) {
+  if (!s) return '—';
+  const d = new Date(s);
+  if (Number.isNaN(d.getTime())) return '—';
+  return d.toLocaleString('es-AR', {
+    timeZone: 'America/Argentina/Catamarca',
+    day: '2-digit', month: '2-digit', year: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false,
+  });
 }
 
 // /solicitudes — bandeja con filtros, estados con colores 06, actualización automática cada 30s.
@@ -65,17 +75,19 @@ export function Solicitudes() {
     { clave: 'cod', titulo: 'Código', render: (s) => <Link to={`/solicitudes/${s.id}`}>{s.codigo_seguimiento}</Link> },
     { clave: 'tipo', titulo: 'Tipo', render: (s) => s.tipo_emergencia },
     { clave: 'localidad', titulo: 'Localidad', render: (s) => s.localidad ?? '—' },
-    { clave: 'riesgo', titulo: 'Riesgo', render: (s) => (s.hay_personas_en_riesgo ? 'Personas en riesgo' : '—') },
+    { clave: 'riesgo', titulo: 'Riesgo', render: (s) => (s.hay_personas_en_riesgo ? <span title="Personas en riesgo">Sí</span> : '—') },
     { clave: 'estado', titulo: 'Estado', render: (s) => <EtiquetaEstado estado={s.estado} /> },
+    { clave: 'fecha', titulo: 'Fecha', render: (s) => formatoFecha(s.creado_en) },
     { clave: 'canal', titulo: 'Canal', render: (s) => s.canal_origen },
     ...(puedeEliminar ? [{
       clave: 'acciones',
-      titulo: 'Eliminar',
+      titulo: <span className="sr-only">Eliminar</span>,
+      clase: 'w-px text-center',
       render: (s) => (
         <button
           type="button"
           onClick={() => { setErrorEliminar(''); setAEliminar(s); }}
-          className="inline-flex min-h-44 items-center justify-center rounded px-2 text-error hover:bg-error/10"
+          className="inline-flex items-center justify-center rounded p-1 text-error hover:bg-error/10"
           aria-label={`Eliminar solicitud ${s.codigo_seguimiento}`}
           title="Eliminar solicitud"
         >
@@ -108,7 +120,7 @@ export function Solicitudes() {
       {error ? <p className="text-error mb-3" role="alert">{error}</p> : null}
       {cargando ? <p className="text-texto-suave">Cargando…</p> : null}
 
-      {!cargando ? <Tabla columnas={columnas} filas={datos.datos} /> : null}
+      {!cargando ? <Tabla columnas={columnas} filas={datos.datos} compacta /> : null}
       <p className="text-sm text-texto-suave mt-3">{datos.paginacion.total} solicitudes · actualiza cada 30 s.</p>
 
       <ConfirmarEliminacion
