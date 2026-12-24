@@ -176,3 +176,27 @@ export async function convertirEnActa(id, { tipo_evento_id }, usuario) {
     return { intervencion: acta, solicitud_id: s.id };
   }, { isolationLevel: 'Serializable' });
 }
+
+// Eliminación física (solo ADMIN). Si ya fue convertida en acta, el vínculo
+// `intervenciones.solicitud_id` impide borrarla: devolvemos un error claro.
+export async function eliminarSolicitud(id, usuario) {
+  if (usuario.rol !== 'ADMIN') throw new AppError(403, 'SIN_PERMISO', 'No tenés permiso.');
+
+  const actual = await prisma.solicitudes_ciudadanas.findUnique({
+    where: { id },
+    select: { id: true, codigo_seguimiento: true, estado: true, intervencion: { select: { id: true } } },
+  });
+  if (!actual) throw new AppError(404, 'NO_ENCONTRADO', 'Solicitud no encontrada.');
+  if (actual.intervencion.length > 0) {
+    throw new AppError(409, 'CONFLICTO', 'No se puede eliminar: la solicitud ya fue convertida en acta.');
+  }
+
+  return prisma.$transaction(async (tx) => {
+    await tx.solicitudes_ciudadanas.delete({ where: { id } });
+    await registrarAuditSegura(tx, {
+      usuarioId: usuario.id, accion: 'SOLICITUD_ELIMINADA', entidad: ENTIDAD, entidadId: id,
+      detalle: { codigo_seguimiento: actual.codigo_seguimiento, estado: actual.estado },
+    });
+    return { id };
+  });
+}

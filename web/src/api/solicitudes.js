@@ -21,4 +21,8 @@ export async function crearSolicitudManual(payload) {
   const { data } = await api.post('/api/solicitudes', payload);
   return data.datos;
 }
+export async function eliminarSolicitud(id) {
+  const { data } = await api.delete(`/api/solicitudes/${id}`);
+  return data.datos;
+}
 // listarTiposEvento ya está en ./tiposEvento.js
