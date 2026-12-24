@@ -2,10 +2,12 @@ import { useEffect, useRef, useState } from 'react';
 import { listarSolicitudes } from '../api/solicitudes.js';
 import { prepararSonidoAlerta, reproducirSonidoAlerta } from '../utils/sonidoAlerta.js';
 
-const INTERVALO_MS = 10000;
-const VENTANA_MS = 2 * 60 * 1000;
+const INTERVALO_MS = 5000;
+// Ventana amplia para no perder solicitudes si la pestaña estuvo en segundo plano
+// o si una consulta falló por un corte de conexión.
+const VENTANA_MS = 60 * 60 * 1000;
 
-// Vigila solicitudes nuevas cada 10 s. La primera consulta solo toma referencia
+// Vigila solicitudes nuevas. La primera consulta solo toma referencia
 // (no alerta lo que ya existía); después cada id nuevo dispara cartel rojo + sonido.
 export function useAlertaSolicitudes(habilitado = true) {
   const [cola, setCola] = useState([]);
@@ -23,12 +25,13 @@ export function useAlertaSolicitudes(habilitado = true) {
     const limpiarAudio = prepararSonidoAlerta();
 
     async function revisar() {
+      if (!activo) return;
       try {
         const desde = new Date(Date.now() - VENTANA_MS).toISOString();
-        const r = await listarSolicitudes({ fecha_desde: desde, limit: 100 });
-        if (!activo) return;
         // listarSolicitudes ya devuelve el array `datos` de la respuesta.
-        const lista = Array.isArray(r) ? r : [];
+        const respuesta = await listarSolicitudes({ fecha_desde: desde, limit: 100 });
+        if (!activo) return;
+        const lista = Array.isArray(respuesta) ? respuesta : [];
 
         if (!inicializado.current) {
           vistos.current = new Set(lista.map((s) => s.id));
@@ -39,18 +42,29 @@ export function useAlertaSolicitudes(habilitado = true) {
         const nuevas = lista.filter((s) => !vistos.current.has(s.id));
         if (nuevas.length === 0) return;
         nuevas.forEach((s) => vistos.current.add(s.id));
-        if (vistos.current.size > 300) vistos.current = new Set(lista.map((s) => s.id));
+        if (vistos.current.size > 500) vistos.current = new Set(lista.map((s) => s.id));
 
         setCola((anterior) => [...anterior, ...nuevas]);
         reproducirSonidoAlerta();
-      } catch {
-        // Si la API falla, no interrumpimos el resto del sistema.
+      } catch (error) {
+        // Si la API falla (sesión vencida o sin conexión), seguimos intentando.
+        console.warn('Alerta de solicitudes: no se pudo consultar la API.', error?.response?.status ?? '');
       }
     }
 
     revisar();
     const temporizador = setInterval(revisar, INTERVALO_MS);
-    return () => { activo = false; clearInterval(temporizador); limpiarAudio(); };
+    const alVolver = () => { if (document.visibilityState === 'visible') revisar(); };
+    document.addEventListener('visibilitychange', alVolver);
+    window.addEventListener('focus', alVolver);
+
+    return () => {
+      activo = false;
+      clearInterval(temporizador);
+      document.removeEventListener('visibilitychange', alVolver);
+      window.removeEventListener('focus', alVolver);
+      limpiarAudio();
+    };
   }, [habilitado]);
 
   function descartar() {
