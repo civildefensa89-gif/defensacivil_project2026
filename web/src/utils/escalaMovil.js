@@ -6,6 +6,11 @@
 const ES_TELEFONO = /Android|iPhone|iPod|Mobile|Windows Phone/i.test(navigator.userAgent)
   && !/iPad|Tablet/i.test(navigator.userAgent);
 
+// El factor se fija por orientación: si una página ensancha el viewport (por ejemplo una tabla),
+// recalcularlo haría que toda la interfaz "salte" de tamaño al cambiar de sección.
+let factorGuardado = null;
+let orientacionGuardada = null;
+
 export function ajustarEscalaMovil() {
   const raiz = document.documentElement;
   const ancho = window.innerWidth;
@@ -22,14 +27,20 @@ export function ajustarEscalaMovil() {
   if (!ES_TELEFONO || (!desbordeDePantalla && !anchoEscritorio)) {
     raiz.classList.remove('forzar-escala-movil');
     raiz.style.fontSize = '';
+    factorGuardado = null;
+    orientacionGuardada = null;
     return;
   }
 
-  const base = desbordeDePantalla ? anchoPantalla : 390;
-  const factor = Math.min(Math.max(ancho / base, 1.05), 3.2);
+  const orientacion = ancho >= alto ? 'horizontal' : 'vertical';
+  if (factorGuardado === null || orientacionGuardada !== orientacion) {
+    const base = desbordeDePantalla ? anchoPantalla : 390;
+    factorGuardado = Math.min(Math.max(ancho / base, 1.05), 3.2);
+    orientacionGuardada = orientacion;
+  }
 
   raiz.classList.add('forzar-escala-movil');
-  raiz.style.fontSize = `${16 * factor}px`;
+  raiz.style.fontSize = `${16 * factorGuardado}px`;
 }
 
 ajustarEscalaMovil();
