@@ -1,4 +1,4 @@
-import { listarSolicitudes, obtenerSolicitud, cambiarEstado, crearSolicitudManual, convertirEnActa } from '../services/solicitudes.service.js';
+import { listarSolicitudes, obtenerSolicitud, cambiarEstado, crearSolicitudManual, convertirEnActa, eliminarSolicitud } from '../services/solicitudes.service.js';
 import { cambiarEstadoSchema, convertirEnActaSchema, crearSolicitudManualSchema, idParamSchema, listarSolicitudesQuerySchema } from '../validators/solicitudes.validators.js';
 import { AppError } from '../utils/AppError.js';
 
@@ -27,5 +27,10 @@ export async function convertirEnActaCtrl(req, res, next) {
   try {
     const { id } = parse(idParamSchema, req.params);
     return res.status(201).json({ ok: true, datos: await convertirEnActa(id, parse(convertirEnActaSchema, req.body), req.usuario) });
+  } catch (e) { return next(e); }
+}
+export async function eliminarCtrl(req, res, next) {
+  try {
+    return res.status(200).json({ ok: true, datos: await eliminarSolicitud(parse(idParamSchema, req.params).id, req.usuario) });
   } catch (e) { return next(e); }
 }
