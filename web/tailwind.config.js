@@ -22,6 +22,7 @@ export default {
         'rojo-logo': '#EC3237',
         // Estados
         error: '#C8242B',
+        'rojo-alerta': '#A63D3D',
         exito: '#15803D',
         advertencia: '#B45309',
         neutro: '#6B7280',

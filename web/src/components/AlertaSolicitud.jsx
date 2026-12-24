@@ -25,7 +25,7 @@ export function AlertaSolicitud() {
 
   return (
     <div className="pointer-events-none fixed inset-x-0 top-0 z-50 p-2 sm:p-4" role="alert" aria-live="assertive">
-      <div className="pointer-events-auto mx-auto flex max-w-xl flex-wrap items-start justify-between gap-3 rounded border-2 border-white bg-error p-3 text-white shadow-lg sm:p-4">
+      <div className="alerta-entrar pointer-events-auto mx-auto flex max-w-xl flex-wrap items-start justify-between gap-3 rounded border-2 border-white bg-rojo-alerta p-3 text-white shadow-lg sm:p-4">
         <div className="min-w-0 flex-1">
           <p className="font-titulos text-base font-bold sm:text-lg">¡Nueva solicitud recibida!</p>
           <p className="mt-1 font-titulos font-semibold">{TIPOS[solicitud.tipo_emergencia] ?? solicitud.tipo_emergencia}</p>
@@ -36,7 +36,7 @@ export function AlertaSolicitud() {
             <Link
               to={`/solicitudes/${solicitud.id}`}
               onClick={() => { detenerSonidoAlerta(); descartar(); }}
-              className="btn !min-h-11 bg-white text-error font-titulos font-bold"
+              className="btn !min-h-11 bg-white text-rojo-alerta font-titulos font-bold"
             >
               Ver solicitud
             </Link>
