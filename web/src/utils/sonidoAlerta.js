@@ -1,14 +1,19 @@
-// Alerta de solicitud nueva: reproduce una vez el efecto de alarma incluido en /public.
-// Si el navegador bloquea el archivo, cae al doble pitido generado con Web Audio.
+// Alerta de solicitud nueva: reproduce en bucle el efecto de alarma incluido en /public
+// mientras el cartel rojo esté visible. Se corta con detenerSonidoAlerta() al cerrar el cartel.
+// Si el navegador bloquea el archivo, cae al doble pitido generado con Web Audio en bucle.
 const RUTA_ALERTA = `${import.meta.env.BASE_URL}alerta-solicitud.mp3`;
+const INTERVALO_FALLBACK_MS = 1200;
 let audio;
 let contexto;
+let sonando = false;
+let fallbackTemporizador;
 
 function obtenerAudio() {
   if (!audio) {
     audio = new Audio(RUTA_ALERTA);
     audio.preload = 'auto';
     audio.volume = 1;
+    audio.loop = true;
   }
   return audio;
 }
@@ -34,13 +39,28 @@ function reproducirFallback() {
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     if (!AudioCtx) return;
     contexto = contexto ?? new AudioCtx();
-    if (contexto.state === 'suspended') {
-      contexto.resume().then(() => programarPitidos(contexto)).catch(() => {});
-    } else {
-      programarPitidos(contexto);
-    }
+    const disparar = () => {
+      if (contexto.state === 'suspended') {
+        contexto.resume().then(() => programarPitidos(contexto)).catch(() => {});
+      } else {
+        programarPitidos(contexto);
+      }
+    };
+    disparar();
+    clearInterval(fallbackTemporizador);
+    fallbackTemporizador = setInterval(disparar, INTERVALO_FALLBACK_MS);
   } catch {
     // Si tampoco anda el audio sintetizado, la alerta visual sigue funcionando.
+  }
+}
+
+export function detenerSonidoAlerta() {
+  sonando = false;
+  clearInterval(fallbackTemporizador);
+  fallbackTemporizador = undefined;
+  if (audio) {
+    audio.pause();
+    audio.currentTime = 0;
   }
 }
 
@@ -51,11 +71,11 @@ export function prepararSonidoAlerta() {
     try {
       const el = obtenerAudio();
       const intento = el.play();
+      const frenar = () => { if (!sonando) { el.pause(); el.currentTime = 0; } };
       if (intento && typeof intento.then === 'function') {
-        intento.then(() => { el.pause(); el.currentTime = 0; }).catch(() => {});
+        intento.then(frenar).catch(() => {});
       } else {
-        el.pause();
-        el.currentTime = 0;
+        frenar();
       }
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
       if (AudioCtx) {
@@ -77,12 +97,14 @@ export function prepararSonidoAlerta() {
 }
 
 export function reproducirSonidoAlerta() {
+  if (sonando) return; // ya está sonando en bucle: no reiniciar el audio con cada solicitud nueva
+  sonando = true;
   try {
     const el = obtenerAudio();
     el.currentTime = 0;
     const intento = el.play();
     if (intento && typeof intento.catch === 'function') {
-      intento.catch(() => reproducirFallback());
+      intento.catch(() => { if (sonando) reproducirFallback(); });
     }
   } catch {
     reproducirFallback();
