@@ -38,7 +38,7 @@ export function BarraLateral() {
       </div>
 
       {/* Menú: desplegable en celular; siempre visible en escritorio. */}
-      <div className={`${menuAbierto ? 'flex' : 'hidden'} flex-col gap-4 p-4 pt-0 lg:flex lg:min-h-screen lg:p-4`}>
+      <div className={`${menuAbierto ? 'flex' : 'hidden'} flex-col gap-4 p-4 pt-0 lg:flex lg:p-4`}>
         <div className="hidden min-h-44 items-center justify-center rounded bg-white p-2 lg:flex">
           <img
             src="/logo-principal.png"
@@ -86,7 +86,7 @@ export function BarraLateral() {
           ) : null}
         </nav>
 
-        <div className="mt-auto border-t border-white/20 pt-3 text-sm text-white/80 lg:border-t-0 lg:pt-0">
+        <div className="border-t border-white/20 pt-3 text-sm text-white/80">
           <p className="font-titulos font-semibold text-white">{usuario?.nombre} {usuario?.apellido}</p>
           <p>Rol: {usuario?.rol}</p>
           <button onClick={logout} className="mt-3 btn-secondary !text-white !border-white w-full">Cerrar sesión</button>
