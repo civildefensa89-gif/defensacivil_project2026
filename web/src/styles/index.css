@@ -13,6 +13,11 @@ html { font-size: 16px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; 
 /* Compensación para navegadores móviles que ignoran viewport y achican la página. */
 html.forzar-escala-movil .min-h-44 { min-height: 2.75rem; }
 html.forzar-escala-movil .min-h-56 { min-height: 3.5rem; }
+/* En móviles que ignoran viewport, una tabla con columnas nowrap ensancha el viewport y
+   dispara un zoom al entrar a Solicitudes: se ajusta al ancho y parte el texto de las celdas. */
+html.forzar-escala-movil .overflow-x-auto table { width: 100%; min-width: 0; }
+html.forzar-escala-movil .overflow-x-auto th,
+html.forzar-escala-movil .overflow-x-auto td { white-space: normal; overflow-wrap: anywhere; }
 body {
   margin: 0;
   background-color: theme('colors.fondo');
