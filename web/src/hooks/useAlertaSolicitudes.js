@@ -28,10 +28,11 @@ export function useAlertaSolicitudes(habilitado = true) {
       if (!activo) return;
       try {
         const desde = new Date(Date.now() - VENTANA_MS).toISOString();
-        // listarSolicitudes ya devuelve el array `datos` de la respuesta.
+        // La API responde { ok, datos: { datos: [...], paginacion } } y listarSolicitudes
+        // devuelve el objeto interno { datos, paginacion }.
         const respuesta = await listarSolicitudes({ fecha_desde: desde, limit: 100 });
         if (!activo) return;
-        const lista = Array.isArray(respuesta) ? respuesta : [];
+        const lista = Array.isArray(respuesta?.datos) ? respuesta.datos : Array.isArray(respuesta) ? respuesta : [];
 
         if (!inicializado.current) {
           vistos.current = new Set(lista.map((s) => s.id));
