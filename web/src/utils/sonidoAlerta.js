@@ -1,5 +1,17 @@
-// Doble pitido breve para avisar de una solicitud nueva (Web Audio, sin archivos externos).
+// Alerta de solicitud nueva: reproduce una vez el efecto de alarma incluido en /public.
+// Si el navegador bloquea el archivo, cae al doble pitido generado con Web Audio.
+const RUTA_ALERTA = `${import.meta.env.BASE_URL}alerta-solicitud.mp3`;
+let audio;
 let contexto;
+
+function obtenerAudio() {
+  if (!audio) {
+    audio = new Audio(RUTA_ALERTA);
+    audio.preload = 'auto';
+    audio.volume = 1;
+  }
+  return audio;
+}
 
 function programarPitidos(ctx) {
   const ahora = ctx.currentTime;
@@ -17,20 +29,39 @@ function programarPitidos(ctx) {
   });
 }
 
-function obtenerContexto() {
-  const AudioCtx = window.AudioContext || window.webkitAudioContext;
-  if (!AudioCtx) return null;
-  contexto = contexto ?? new AudioCtx();
-  return contexto;
+function reproducirFallback() {
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    contexto = contexto ?? new AudioCtx();
+    if (contexto.state === 'suspended') {
+      contexto.resume().then(() => programarPitidos(contexto)).catch(() => {});
+    } else {
+      programarPitidos(contexto);
+    }
+  } catch {
+    // Si tampoco anda el audio sintetizado, la alerta visual sigue funcionando.
+  }
 }
 
 // Los navegadores móviles exigen una interacción del usuario antes de reproducir audio.
-// Al primer toque/click dejamos el contexto listo para el próximo pitido.
+// Al primer toque/click precargamos y desbloqueamos el elemento de audio (clave en iOS).
 export function prepararSonidoAlerta() {
   const desbloquear = () => {
     try {
-      const ctx = obtenerContexto();
-      if (ctx?.state === 'suspended') ctx.resume().catch(() => {});
+      const el = obtenerAudio();
+      const intento = el.play();
+      if (intento && typeof intento.then === 'function') {
+        intento.then(() => { el.pause(); el.currentTime = 0; }).catch(() => {});
+      } else {
+        el.pause();
+        el.currentTime = 0;
+      }
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (AudioCtx) {
+        contexto = contexto ?? new AudioCtx();
+        if (contexto.state === 'suspended') contexto.resume().catch(() => {});
+      }
     } catch {
       // Sin audio, la alerta visual sigue funcionando.
     }
@@ -47,14 +78,13 @@ export function prepararSonidoAlerta() {
 
 export function reproducirSonidoAlerta() {
   try {
-    const ctx = obtenerContexto();
-    if (!ctx) return;
-    if (ctx.state === 'suspended') {
-      ctx.resume().then(() => programarPitidos(ctx)).catch(() => {});
-    } else {
-      programarPitidos(ctx);
+    const el = obtenerAudio();
+    el.currentTime = 0;
+    const intento = el.play();
+    if (intento && typeof intento.catch === 'function') {
+      intento.catch(() => reproducirFallback());
     }
   } catch {
-    // Si el navegador bloquea el audio automático, la alerta visual sigue funcionando.
+    reproducirFallback();
   }
 }
