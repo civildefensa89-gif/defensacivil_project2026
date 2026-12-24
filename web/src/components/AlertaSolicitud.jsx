@@ -1,6 +1,8 @@
+import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useAlertaSolicitudes } from '../hooks/useAlertaSolicitudes.js';
+import { detenerSonidoAlerta } from '../utils/sonidoAlerta.js';
 
 const TIPOS = {
   ACCIDENTE_VIAL: 'Accidente vial',
@@ -17,6 +19,8 @@ export function AlertaSolicitud() {
   const { usuario } = useAuth();
   const { solicitud, restantes, descartar } = useAlertaSolicitudes(Boolean(usuario));
 
+  useEffect(() => () => detenerSonidoAlerta(), []);
+
   if (!solicitud) return null;
 
   return (
@@ -31,7 +35,7 @@ export function AlertaSolicitud() {
           <div className="mt-2 flex flex-wrap items-center gap-3">
             <Link
               to={`/solicitudes/${solicitud.id}`}
-              onClick={descartar}
+              onClick={() => { detenerSonidoAlerta(); descartar(); }}
               className="btn !min-h-11 bg-white text-error font-titulos font-bold"
             >
               Ver solicitud
@@ -41,7 +45,7 @@ export function AlertaSolicitud() {
         </div>
         <button
           type="button"
-          onClick={descartar}
+          onClick={() => { detenerSonidoAlerta(); descartar(); }}
           className="btn-secondary !min-h-11 !border-white !text-white"
           aria-label="Cerrar alerta"
         >

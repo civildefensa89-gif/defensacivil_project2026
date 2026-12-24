@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { listarSolicitudes } from '../api/solicitudes.js';
-import { prepararSonidoAlerta, reproducirSonidoAlerta } from '../utils/sonidoAlerta.js';
+import { detenerSonidoAlerta, prepararSonidoAlerta, reproducirSonidoAlerta } from '../utils/sonidoAlerta.js';
 
 const INTERVALO_MS = 5000;
 // Ventana amplia para no perder solicitudes si la pestaña estuvo en segundo plano
@@ -19,6 +19,7 @@ export function useAlertaSolicitudes(habilitado = true) {
       vistos.current = null;
       inicializado.current = false;
       setCola([]);
+      detenerSonidoAlerta();
       return undefined;
     }
     let activo = true;
