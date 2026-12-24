@@ -1,9 +1,19 @@
 import { useState } from 'react';
 import { NavLink } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
+import { IconoNavegacion } from './IconosNavegacion.jsx';
 
 const claseNav = ({ isActive }) =>
-  `px-3 py-2 rounded ${isActive ? 'border-l-4 border-acento bg-white/10' : 'border-l-4 border-transparent'}`;
+  `flex items-center gap-2.5 px-3 py-2 rounded ${isActive ? 'border-l-4 border-acento bg-white/10' : 'border-l-4 border-transparent'}`;
+
+function EnlaceNav({ to, icono, end = false, children }) {
+  return (
+    <NavLink to={to} end={end} className={claseNav}>
+      <IconoNavegacion nombre={icono} />
+      <span className="truncate">{children}</span>
+    </NavLink>
+  );
+}
 
 // Barra lateral responsive (06-DISENO-UI §3 y §5). En celular es una barra superior fija con menú
 // desplegable; en escritorio, una barra lateral completa. Fondo secundario; logo en recuadro blanco;
@@ -53,43 +63,32 @@ export function BarraLateral() {
           aria-label="Navegación principal"
           onClick={(event) => { if (event.target.closest?.('a')) cerrarMenu(); }}
         >
-          <NavLink to="/" end className={claseNav}>
-            Inicio
-          </NavLink>
-          <NavLink to="/actas" className={claseNav}>
-            Actas
-          </NavLink>
+          <EnlaceNav to="/" icono="inicio" end>Inicio</EnlaceNav>
+          <EnlaceNav to="/actas" icono="actas">Actas</EnlaceNav>
           {usuario?.rol === 'ADMIN' || usuario?.rol === 'DESPACHO' || usuario?.rol === 'OPERADOR' ? (
-            <NavLink to="/solicitudes" className={claseNav}>
-              Solicitudes
-            </NavLink>
+            <EnlaceNav to="/solicitudes" icono="solicitudes">Solicitudes</EnlaceNav>
           ) : null}
           {usuario?.rol === 'ADMIN' ? (
-            <NavLink to="/admin/usuarios" className={claseNav}>
-              Usuarios
-            </NavLink>
+            <EnlaceNav to="/admin/usuarios" icono="usuarios">Usuarios</EnlaceNav>
           ) : null}
           {usuario?.rol === 'ADMIN' ? (
-            <NavLink to="/admin/bloqueos" className={claseNav}>
-              Bloqueos
-            </NavLink>
+            <EnlaceNav to="/admin/bloqueos" icono="bloqueos">Bloqueos</EnlaceNav>
           ) : null}
           {usuario?.rol === 'ADMIN' || usuario?.rol === 'DESPACHO' ? (
-            <NavLink to="/reportes" className={claseNav}>
-              Reportes
-            </NavLink>
+            <EnlaceNav to="/reportes" icono="reportes">Reportes</EnlaceNav>
           ) : null}
           {usuario?.rol === 'ADMIN' ? (
-            <NavLink to="/admin/sistema" className={claseNav}>
-              Sistema
-            </NavLink>
+            <EnlaceNav to="/admin/sistema" icono="sistema">Sistema</EnlaceNav>
           ) : null}
         </nav>
 
         <div className="border-t border-white/20 pt-3 text-sm text-white/80">
           <p className="font-titulos font-semibold text-white">{usuario?.nombre} {usuario?.apellido}</p>
           <p>Rol: {usuario?.rol}</p>
-          <button onClick={logout} className="mt-3 btn-secondary !text-white !border-white w-full">Cerrar sesión</button>
+          <button onClick={logout} className="mt-3 btn-secondary !text-white !border-white w-full">
+            <IconoNavegacion nombre="salir" className="h-4 w-4 shrink-0" />
+            Cerrar sesión
+          </button>
         </div>
       </div>
     </aside>
