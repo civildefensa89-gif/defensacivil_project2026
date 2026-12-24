@@ -200,3 +200,44 @@ export async function eliminarSolicitud(id, usuario) {
     return { id };
   });
 }
+
+// Cierre compartido de la alerta entre dispositivos. El estado "descartada" se guarda en
+// `auditoria` (accion ALERTA_DESCARTADA), sin migraciones: cualquier dispositivo que consulte
+// `alertas-pendientes` deja de ver/es sonar esas solicitudes. Ventana de 1 hora igual que el polling.
+const VENTANA_ALERTA_MS = 60 * 60 * 1000;
+const ACCION_ALERTA_DESCARTADA = 'ALERTA_DESCARTADA';
+
+export async function listarAlertasPendientes(usuario) {
+  if (!puedeVer(usuario)) throw new AppError(403, 'SIN_PERMISO', 'No tenés permiso.');
+  const desde = new Date(Date.now() - VENTANA_ALERTA_MS);
+  const descartadas = await prisma.auditoria.findMany({
+    where: { accion: ACCION_ALERTA_DESCARTADA, entidad: ENTIDAD, fecha: { gte: desde } },
+    select: { entidad_id: true },
+    distinct: ['entidad_id'],
+  });
+  const datos = await prisma.solicitudes_ciudadanas.findMany({
+    where: { creado_en: { gte: desde }, id: { notIn: descartadas.map((d) => d.entidad_id) } },
+    take: 100,
+    orderBy: ORDEN_URGENCIA,
+    select: SELECT_BASE,
+  });
+  return datos.map((s) => publicar(s, usuario));
+}
+
+export async function descartarAlertas(ids, usuario) {
+  if (!puedeVer(usuario)) throw new AppError(403, 'SIN_PERMISO', 'No tenés permiso.');
+  const desde = new Date(Date.now() - VENTANA_ALERTA_MS);
+  const existentes = await prisma.solicitudes_ciudadanas.findMany({
+    where: { id: { in: ids }, creado_en: { gte: desde } },
+    select: { id: true },
+  });
+  await prisma.$transaction(
+    existentes.map(({ id }) => registrarAuditoria({
+      usuarioId: usuario.id,
+      accion: ACCION_ALERTA_DESCARTADA,
+      entidad: ENTIDAD,
+      entidadId: id,
+    })),
+  );
+  return { descartadas: existentes.map((e) => e.id) };
+}

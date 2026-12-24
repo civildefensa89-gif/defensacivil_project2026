@@ -1,7 +1,7 @@
 // Tabla. Encabezado secundario con texto blanco; filas alternadas azul-suave (06-DISENO-UI §3).
 // `compacta` ajusta celdas al contenido (sin estirar columnas de más); `c.clase` permite personalizar una columna.
 export function Tabla({ columnas = [], filas = [], className = '', compacta = false }) {
-  const celda = compacta ? 'px-2 py-1.5 whitespace-nowrap' : 'px-3 py-2';
+  const celda = compacta ? 'px-3 py-2 whitespace-nowrap' : 'px-3 py-2';
   return (
     <div className={`overflow-x-auto rounded ${className}`}>
       <table className={`${compacta ? 'w-auto' : 'w-full min-w-max'} border-collapse text-sm`}>

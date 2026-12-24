@@ -25,4 +25,12 @@ export async function eliminarSolicitud(id) {
   const { data } = await api.delete(`/api/solicitudes/${id}`);
   return data.datos;
 }
+export async function listarAlertasPendientes() {
+  const { data } = await api.get('/api/solicitudes/alertas-pendientes');
+  return data.datos;
+}
+export async function descartarAlertas(ids) {
+  const { data } = await api.post('/api/solicitudes/alertas-descartar', { ids });
+  return data.datos;
+}
 // listarTiposEvento ya está en ./tiposEvento.js

@@ -1,22 +1,21 @@
 import { useEffect, useRef, useState } from 'react';
-import { listarSolicitudes } from '../api/solicitudes.js';
+import { descartarAlertas, listarAlertasPendientes } from '../api/solicitudes.js';
 import { detenerSonidoAlerta, prepararSonidoAlerta, reproducirSonidoAlerta } from '../utils/sonidoAlerta.js';
 
 const INTERVALO_MS = 5000;
-// Ventana amplia para no perder solicitudes si la pestaña estuvo en segundo plano
-// o si una consulta falló por un corte de conexión.
-const VENTANA_MS = 60 * 60 * 1000;
 
-// Vigila solicitudes nuevas. La primera consulta solo toma referencia
-// (no alerta lo que ya existía); después cada id nuevo dispara cartel rojo + sonido.
+// Vigila solicitudes nuevas. El servidor devuelve las pendientes de la última hora que nadie
+// cerró, así que cerrar la alerta en un dispositivo la cierra también en los demás (≤5 s).
 export function useAlertaSolicitudes(habilitado = true) {
   const [cola, setCola] = useState([]);
-  const vistos = useRef(null);
+  const vistos = useRef(new Set());
   const inicializado = useRef(false);
+  const colaRef = useRef([]);
+  colaRef.current = cola;
 
   useEffect(() => {
     if (!habilitado) {
-      vistos.current = null;
+      vistos.current = new Set();
       inicializado.current = false;
       setCola([]);
       detenerSonidoAlerta();
@@ -28,26 +27,27 @@ export function useAlertaSolicitudes(habilitado = true) {
     async function revisar() {
       if (!activo) return;
       try {
-        const desde = new Date(Date.now() - VENTANA_MS).toISOString();
-        // La API responde { ok, datos: { datos: [...], paginacion } } y listarSolicitudes
-        // devuelve el objeto interno { datos, paginacion }.
-        const respuesta = await listarSolicitudes({ fecha_desde: desde, limit: 100 });
+        const respuesta = await listarAlertasPendientes();
         if (!activo) return;
-        const lista = Array.isArray(respuesta?.datos) ? respuesta.datos : Array.isArray(respuesta) ? respuesta : [];
+        const pendientes = Array.isArray(respuesta?.datos) ? respuesta.datos : Array.isArray(respuesta) ? respuesta : [];
+        const actuales = new Set(pendientes.map((s) => s.id));
+        const nuevas = pendientes.filter((s) => !vistos.current.has(s.id));
 
         if (!inicializado.current) {
-          vistos.current = new Set(lista.map((s) => s.id));
           inicializado.current = true;
+          vistos.current = actuales;
+          setCola(pendientes);
+          if (pendientes.length > 0) reproducirSonidoAlerta();
           return;
         }
 
-        const nuevas = lista.filter((s) => !vistos.current.has(s.id));
-        if (nuevas.length === 0) return;
         nuevas.forEach((s) => vistos.current.add(s.id));
-        if (vistos.current.size > 500) vistos.current = new Set(lista.map((s) => s.id));
+        for (const id of vistos.current) if (!actuales.has(id)) vistos.current.delete(id);
+        if (vistos.current.size > 500) vistos.current = actuales;
 
-        setCola((anterior) => [...anterior, ...nuevas]);
-        reproducirSonidoAlerta();
+        setCola(pendientes);
+        if (pendientes.length === 0) detenerSonidoAlerta();
+        else if (nuevas.length > 0) reproducirSonidoAlerta();
       } catch (error) {
         // Si la API falla (sesión vencida o sin conexión), seguimos intentando.
         console.warn('Alerta de solicitudes: no se pudo consultar la API.', error?.response?.status ?? '');
@@ -69,8 +69,17 @@ export function useAlertaSolicitudes(habilitado = true) {
     };
   }, [habilitado]);
 
-  function descartar() {
-    setCola((anterior) => anterior.slice(1));
+  async function descartar() {
+    const ids = colaRef.current.map((s) => s.id);
+    setCola([]);
+    detenerSonidoAlerta();
+    if (ids.length === 0) return;
+    try {
+      await descartarAlertas(ids);
+    } catch (error) {
+      // El próximo polling vuelve a traer la alerta si no se pudo registrar el cierre.
+      console.warn('No se pudo sincronizar el cierre de la alerta.', error?.response?.status ?? '');
+    }
   }
 
   return { solicitud: cola[0] ?? null, restantes: Math.max(0, cola.length - 1), descartar };
