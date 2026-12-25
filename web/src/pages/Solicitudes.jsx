@@ -122,34 +122,7 @@ export function Solicitudes() {
       {error ? <p className="text-error mb-3" role="alert">{error}</p> : null}
       {cargando ? <p className="text-texto-suave">Cargando…</p> : null}
 
-      {!cargando ? (
-        <>
-          <div className="hidden md:block tabla-escritorio">
-            <Tabla columnas={columnas} filas={datos.datos} compacta />
-          </div>
-          {/* En celular: tarjetas legibles en lugar de una tabla de 8 columnas que se achica y parte palabras. */}
-          <div className="md:hidden tarjetas-celular space-y-2">
-            {datos.datos.map((s) => (
-              <div key={s.id} className="rounded border border-neutro/30 bg-superficie p-3 shadow-sm">
-                <div className="flex items-start justify-between gap-2">
-                  <div className="min-w-0 break-words">
-                    <Link to={`/solicitudes/${s.id}`} className="font-titulos font-bold text-primario">{s.codigo_seguimiento}</Link>
-                    <p className="font-titulos font-semibold text-texto">{s.tipo_emergencia}</p>
-                  </div>
-                  {puedeEliminar ? botonEliminar(s) : null}
-                </div>
-                <div className="mt-2 flex flex-wrap items-center gap-2">
-                  <EtiquetaEstado estado={s.estado} />
-                  {s.hay_personas_en_riesgo ? <span className="rounded bg-error/15 px-2 py-0.5 text-sm font-semibold text-error">Personas en riesgo</span> : null}
-                  <span className="text-sm text-texto-suave">{formatoFecha(s.creado_en)}</span>
-                </div>
-                <p className="mt-1 text-sm text-texto-suave break-words">{s.localidad ?? 'Sin localidad'} · {s.canal_origen}</p>
-              </div>
-            ))}
-            {datos.datos.length === 0 ? <p className="text-texto-suave">No hay solicitudes para mostrar.</p> : null}
-          </div>
-        </>
-      ) : null}
+      {!cargando ? <Tabla columnas={columnas} filas={datos.datos} compacta /> : null}
       <p className="text-sm text-texto-suave mt-3">{datos.paginacion.total} solicitudes · actualiza cada 30 s.</p>
 
       <ConfirmarEliminacion
