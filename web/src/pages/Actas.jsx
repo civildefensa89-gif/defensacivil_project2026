@@ -88,6 +88,7 @@ export function Actas() {
               { clave: 'acciones', titulo: '', render: (a) => <Link to={`/actas/${a.id}`}>Ver</Link> },
             ]}
             filas={actas}
+            compacta
           />
           <div className="flex flex-wrap items-center gap-3 mt-4">
             <Boton variante="secondary" disabled={paginacion.page <= 1} onClick={() => setPage(paginacion.page - 1)}>Anterior</Boton>
