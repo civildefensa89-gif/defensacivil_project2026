@@ -22,6 +22,7 @@ export function Actas() {
   const [paginacion, setPaginacion] = useState({ page: 1, totalPages: 1, total: 0 });
   const [tipos, setTipos] = useState([]);
   const [filtros, setFiltros] = useState(FILTROS_VACIOS);
+  const [mostrarFiltros, setMostrarFiltros] = useState(false);
   const [page, setPage] = useState(1);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState('');
@@ -48,6 +49,7 @@ export function Actas() {
 
   function setFiltro(c, v) { setFiltros((f) => ({ ...f, [c]: v })); setPage(1); }
   function limpiarFiltros() { setFiltros(FILTROS_VACIOS); setPage(1); }
+  const hayFiltros = Object.values(filtros).some((v) => v.trim() !== '');
 
   return (
     <div>
@@ -56,21 +58,66 @@ export function Actas() {
         <Link to="/actas/nueva"><Boton variante="primary">Nueva acta</Boton></Link>
       </div>
 
-      {/* Panel de filtros (RF23) + limpiar */}
-      <div className="card mb-4 grid grid-cols-1 md:grid-cols-3 gap-2">
-        <input type="date" value={filtros.fecha_desde} onChange={(e) => setFiltro('fecha_desde', e.target.value)} className="rounded border border-neutro/40 bg-superficie px-3 py-2 min-h-44" aria-label="Desde" />
-        <input type="date" value={filtros.fecha_hasta} onChange={(e) => setFiltro('fecha_hasta', e.target.value)} className="rounded border border-neutro/40 bg-superficie px-3 py-2 min-h-44" aria-label="Hasta" />
-        <select value={filtros.tipo_evento_id} onChange={(e) => setFiltro('tipo_evento_id', e.target.value)} className="rounded border border-neutro/40 bg-superficie px-3 py-2 min-h-44" aria-label="Tipo de evento">
-          <option value="">Todos los tipos</option>
-          {tipos.map((t) => <option key={t.id} value={t.id}>{t.nombre}</option>)}
-        </select>
-        <input value={filtros.localidad} onChange={(e) => setFiltro('localidad', e.target.value)} placeholder="Localidad" className="rounded border border-neutro/40 bg-superficie px-3 py-2 min-h-44" aria-label="Localidad" />
-        <select value={filtros.estado} onChange={(e) => setFiltro('estado', e.target.value)} className="rounded border border-neutro/40 bg-superficie px-3 py-2 min-h-44" aria-label="Estado">
-          <option value="">Todos los estados</option>
-          {ESTADOS.map((s) => <option key={s} value={s}>{s}</option>)}
-        </select>
-        <input value={filtros.operador} onChange={(e) => setFiltro('operador', e.target.value)} placeholder="Operador (id)" className="rounded border border-neutro/40 bg-superficie px-3 py-2 min-h-44" aria-label="Operador" />
-        <div className="md:col-span-3"><Boton variante="secondary" onClick={limpiarFiltros}>Limpiar filtros</Boton></div>
+      {/* Buscador simple + filtros avanzados plegables (RF23). */}
+      <div className="card mb-4">
+        <div className="grid grid-cols-1 gap-2 md:grid-cols-[1fr_220px_auto_auto] md:items-end">
+          <label className="block">
+            <span className="mb-1 block font-titulos font-semibold text-texto">Buscar</span>
+            <input
+              value={filtros.localidad}
+              onChange={(e) => setFiltro('localidad', e.target.value)}
+              placeholder="Buscar por localidad…"
+              className="min-h-44 w-full rounded border border-neutro/40 bg-superficie px-3 py-2"
+              aria-label="Buscar por localidad"
+            />
+          </label>
+          <label className="block">
+            <span className="mb-1 block font-titulos font-semibold text-texto">Estado</span>
+            <select
+              value={filtros.estado}
+              onChange={(e) => setFiltro('estado', e.target.value)}
+              className="min-h-44 w-full rounded border border-neutro/40 bg-superficie px-3 py-2"
+              aria-label="Estado"
+            >
+              <option value="">Todos los estados</option>
+              {ESTADOS.map((s) => <option key={s} value={s}>{s}</option>)}
+            </select>
+          </label>
+          <Boton
+            type="button"
+            variante="secondary"
+            onClick={() => setMostrarFiltros((v) => !v)}
+            aria-expanded={mostrarFiltros}
+            aria-controls="filtros-actas-avanzados"
+          >
+            {mostrarFiltros ? 'Ocultar filtros' : 'Más filtros'}
+          </Boton>
+          {hayFiltros ? <Boton type="button" variante="secondary" onClick={limpiarFiltros}>Limpiar</Boton> : <span />}
+        </div>
+
+        {mostrarFiltros ? (
+          <div id="filtros-actas-avanzados" className="mt-3 grid grid-cols-1 gap-2 border-t border-neutro/20 pt-3 md:grid-cols-4">
+            <label className="block">
+              <span className="mb-1 block text-sm font-semibold text-texto">Desde</span>
+              <input type="date" value={filtros.fecha_desde} onChange={(e) => setFiltro('fecha_desde', e.target.value)} className="min-h-44 w-full rounded border border-neutro/40 bg-superficie px-3 py-2" aria-label="Desde" />
+            </label>
+            <label className="block">
+              <span className="mb-1 block text-sm font-semibold text-texto">Hasta</span>
+              <input type="date" value={filtros.fecha_hasta} onChange={(e) => setFiltro('fecha_hasta', e.target.value)} className="min-h-44 w-full rounded border border-neutro/40 bg-superficie px-3 py-2" aria-label="Hasta" />
+            </label>
+            <label className="block">
+              <span className="mb-1 block text-sm font-semibold text-texto">Tipo de evento</span>
+              <select value={filtros.tipo_evento_id} onChange={(e) => setFiltro('tipo_evento_id', e.target.value)} className="min-h-44 w-full rounded border border-neutro/40 bg-superficie px-3 py-2" aria-label="Tipo de evento">
+                <option value="">Todos los tipos</option>
+                {tipos.map((t) => <option key={t.id} value={t.id}>{t.nombre}</option>)}
+              </select>
+            </label>
+            <label className="block">
+              <span className="mb-1 block text-sm font-semibold text-texto">Operador (ID)</span>
+              <input value={filtros.operador} onChange={(e) => setFiltro('operador', e.target.value)} placeholder="ID del operador" className="min-h-44 w-full rounded border border-neutro/40 bg-superficie px-3 py-2" aria-label="Operador" />
+            </label>
+          </div>
+        ) : null}
       </div>
 
       {error ? <p className="text-error mb-3" role="alert">{error}</p> : null}
